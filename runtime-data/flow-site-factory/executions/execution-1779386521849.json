@@ -1,0 +1,16 @@
+{
+  "startedAt": "2026-05-21T18:02:01.844Z",
+  "finishedAt": "2026-05-21T18:02:01.849Z",
+  "status": "success",
+  "mode": "demo",
+  "flowSpecPath": "C:\\Users\\rafae\\OneDrive\\Área de Trabalho\\Rafael_IA\\flow-site-factory-agents-v1\\projects\\flow-site-factory\\demos\\logistics-demo\\flowspec.json",
+  "sitePath": "C:\\Users\\rafae\\OneDrive\\Área de Trabalho\\Rafael_IA\\flow-site-factory-agents-v1\\projects\\flow-site-factory\\demos\\logistics-demo\\index.html",
+  "validationReportPath": "C:\\Users\\rafae\\OneDrive\\Área de Trabalho\\Rafael_IA\\flow-site-factory-agents-v1\\runtime-data\\flow-site-factory\\validation-reports\\validation-1779386521846.json",
+  "memoryPath": "C:\\Users\\rafae\\OneDrive\\Área de Trabalho\\Rafael_IA\\flow-site-factory-agents-v1\\memory\\flow-site-factory\\improvement-history.json",
+  "publishPlanPath": "C:\\Users\\rafae\\OneDrive\\Área de Trabalho\\Rafael_IA\\flow-site-factory-agents-v1\\runtime-data\\flow-site-factory\\published-sites\\publish-plan-1779386521848.json",
+  "site": {
+    "outputPath": "C:\\Users\\rafae\\OneDrive\\Área de Trabalho\\Rafael_IA\\flow-site-factory-agents-v1\\projects\\flow-site-factory\\demos\\logistics-demo\\index.html",
+    "bytes": 27508,
+    "generatedAt": "2026-05-21T18:02:01.848Z"
+  }
+}

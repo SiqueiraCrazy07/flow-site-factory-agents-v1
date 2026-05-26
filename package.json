@@ -1,0 +1,21 @@
+{
+  "name": "flow-site-factory-agents-v1",
+  "version": "1.0.0",
+  "description": "Standalone FlowSite Factory Agents V1 for generating operational flow sites from declarative FlowSpec JSON.",
+  "main": "runtime/flow-site-factory/flowSiteRuntime.js",
+  "scripts": {
+    "validate": "node scripts/validate.js",
+    "demo": "node orchestrator/workflows/flowSiteFactory.workflow.js",
+    "build:demo": "node orchestrator/workflows/flowSiteFactory.workflow.js",
+    "test": "node scripts/validate.js"
+  },
+  "keywords": [
+    "flowspec",
+    "agents",
+    "operations",
+    "site-generator"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

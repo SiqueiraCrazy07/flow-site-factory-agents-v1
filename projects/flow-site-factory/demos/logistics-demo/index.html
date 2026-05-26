@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logistics Control Tower</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body { background: #f6f7f9; }
+    .flow-scroll { scrollbar-width: thin; }
+  </style>
+</head>
+<body class="min-h-screen text-slate-900">
+  <div id="root"></div>
+  <script type="application/json" id="flow-site-data">{
+  "flow": {
+    "summary": {
+      "title": "Logistics Control Tower",
+      "subtitle": "Fluxo operacional mockado para pedido, faturamento, coleta e entrega last mile.",
+      "objective": "Apresentar um fluxo ponta a ponta para acompanhar pedidos aprovados ate a entrega ao cliente final, destacando responsabilidades, sistemas, SLAs, riscos e oportunidades de melhoria.",
+      "audience": [
+        "Operacoes logisticas",
+        "Customer Experience",
+        "Lideranca executiva",
+        "Times de produto e tecnologia"
+      ]
+    },
+    "lanes": [
+      {
+        "id": "commerce",
+        "name": "Comercial",
+        "nodes": [
+          {
+            "id": "order_approved",
+            "label": "Pedido aprovado",
+            "lane": "commerce",
+            "type": "start",
+            "system": "oms",
+            "actor": "ops",
+            "description": "Pedido confirmado, pagamento aprovado e liberado para processamento logistico."
+          }
+        ]
+      },
+      {
+        "id": "fiscal",
+        "name": "Fiscal",
+        "nodes": [
+          {
+            "id": "invoice_issued",
+            "label": "Nota fiscal",
+            "lane": "fiscal",
+            "type": "process",
+            "system": "erp",
+            "actor": "seller",
+            "description": "ERP emite e autoriza a nota fiscal para permitir transporte."
+          }
+        ]
+      },
+      {
+        "id": "seller_ops",
+        "name": "Seller Ops",
+        "nodes": [
+          {
+            "id": "seller_prepares",
+            "label": "Seller prepara",
+            "lane": "seller_ops",
+            "type": "process",
+            "system": "wms",
+            "actor": "seller",
+            "description": "Seller separa, embala e confirma prontidao para coleta."
+          }
+        ]
+      },
+      {
+        "id": "transport",
+        "name": "Transporte",
+        "nodes": [
+          {
+            "id": "label_created",
+            "label": "Etiqueta",
+            "lane": "transport",
+            "type": "process",
+            "system": "tms",
+            "actor": "carrier",
+            "description": "TMS cria etiqueta de envio e codigo de rastreio."
+          },
+          {
+            "id": "pickup",
+            "label": "Coleta",
+            "lane": "transport",
+            "type": "process",
+            "system": "tms",
+            "actor": "carrier",
+            "description": "Transportadora coleta o pacote no seller e registra evento."
+          },
+          {
+            "id": "hub_arrival",
+            "label": "Hub",
+            "lane": "transport",
+            "type": "process",
+            "system": "tms",
+            "actor": "carrier",
+            "description": "Pacote chega ao hub regional para consolidacao."
+          },
+          {
+            "id": "sortation",
+            "label": "Triagem",
+            "lane": "transport",
+            "type": "process",
+            "system": "tms",
+            "actor": "carrier",
+            "description": "Pacote e roteirizado para rota de entrega."
+          },
+          {
+            "id": "last_mile",
+            "label": "Last mile",
+            "lane": "transport",
+            "type": "process",
+            "system": "tracking",
+            "actor": "carrier",
+            "description": "Entrega sai para rota final com atualizacao ao cliente."
+          }
+        ]
+      },
+      {
+        "id": "cx",
+        "name": "CX",
+        "nodes": [
+          {
+            "id": "delivered",
+            "label": "Cliente final",
+            "lane": "cx",
+            "type": "end",
+            "system": "tracking",
+            "actor": "buyer",
+            "description": "Pedido entregue e comunicacao de entrega concluida."
+          }
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "id": "order_approved",
+        "label": "Pedido aprovado",
+        "lane": "commerce",
+        "type": "start",
+        "system": "oms",
+        "actor": "ops",
+        "description": "Pedido confirmado, pagamento aprovado e liberado para processamento logistico."
+      },
+      {
+        "id": "invoice_issued",
+        "label": "Nota fiscal",
+        "lane": "fiscal",
+        "type": "process",
+        "system": "erp",
+        "actor": "seller",
+        "description": "ERP emite e autoriza a nota fiscal para permitir transporte."
+      },
+      {
+        "id": "label_created",
+        "label": "Etiqueta",
+        "lane": "transport",
+        "type": "process",
+        "system": "tms",
+        "actor": "carrier",
+        "description": "TMS cria etiqueta de envio e codigo de rastreio."
+      },
+      {
+        "id": "seller_prepares",
+        "label": "Seller prepara",
+        "lane": "seller_ops",
+        "type": "process",
+        "system": "wms",
+        "actor": "seller",
+        "description": "Seller separa, embala e confirma prontidao para coleta."
+      },
+      {
+        "id": "pickup",
+        "label": "Coleta",
+        "lane": "transport",
+        "type": "process",
+        "system": "tms",
+        "actor": "carrier",
+        "description": "Transportadora coleta o pacote no seller e registra evento."
+      },
+      {
+        "id": "hub_arrival",
+        "label": "Hub",
+        "lane": "transport",
+        "type": "process",
+        "system": "tms",
+        "actor": "carrier",
+        "description": "Pacote chega ao hub regional para consolidacao."
+      },
+      {
+        "id": "sortation",
+        "label": "Triagem",
+        "lane": "transport",
+        "type": "process",
+        "system": "tms",
+        "actor": "carrier",
+        "description": "Pacote e roteirizado para rota de entrega."
+      },
+      {
+        "id": "last_mile",
+        "label": "Last mile",
+        "lane": "transport",
+        "type": "process",
+        "system": "tracking",
+        "actor": "carrier",
+        "description": "Entrega sai para rota final com atualizacao ao cliente."
+      },
+      {
+        "id": "delivered",
+        "label": "Cliente final",
+        "lane": "cx",
+        "type": "end",
+        "system": "tracking",
+        "actor": "buyer",
+        "description": "Pedido entregue e comunicacao de entrega concluida."
+      }
+    ],
+    "connections": [
+      {
+        "id": "connection-1",
+        "from": "order_approved",
+        "to": "invoice_issued",
+        "label": "libera faturamento",
+        "fromNode": {
+          "id": "order_approved",
+          "label": "Pedido aprovado",
+          "lane": "commerce",
+          "type": "start",
+          "system": "oms",
+          "actor": "ops",
+          "description": "Pedido confirmado, pagamento aprovado e liberado para processamento logistico."
+        },
+        "toNode": {
+          "id": "invoice_issued",
+          "label": "Nota fiscal",
+          "lane": "fiscal",
+          "type": "process",
+          "system": "erp",
+          "actor": "seller",
+          "description": "ERP emite e autoriza a nota fiscal para permitir transporte."
+        }
+      },
+      {
+        "id": "connection-2",
+        "from": "invoice_issued",
+        "to": "label_created",
+        "label": "NF autorizada",
+        "fromNode": {
+          "id": "invoice_issued",
+          "label": "Nota fiscal",
+          "lane": "fiscal",
+          "type": "process",
+          "system": "erp",
+          "actor": "seller",
+          "description": "ERP emite e autoriza a nota fiscal para permitir transporte."
+        },
+        "toNode": {
+          "id": "label_created",
+          "label": "Etiqueta",
+          "lane": "transport",
+          "type": "process",
+          "system": "tms",
+          "actor": "carrier",
+          "description": "TMS cria etiqueta de envio e codigo de rastreio."
+        }
+      },
+      {
+        "id": "connection-3",
+        "from": "label_created",
+        "to": "seller_prepares",
+        "label": "etiqueta disponivel",
+        "fromNode": {
+          "id": "label_created",
+          "label": "Etiqueta",
+          "lane": "transport",
+          "type": "process",
+          "system": "tms",
+          "actor": "carrier",
+          "description": "TMS cria etiqueta de envio e codigo de rastreio."
+        },
+        "toNode": {
+          "id": "seller_prepares",
+          "label": "Seller prepara",
+          "lane": "seller_ops",
+          "type": "process",
+          "system": "wms",
+          "actor": "seller",
+          "description": "Seller separa, embala e confirma prontidao para coleta."
+        }
+      },
+      {
+        "id": "connection-4",
+        "from": "seller_prepares",
+        "to": "pickup",
+        "label": "pronto para coleta",
+        "fromNode": {
+          "id": "seller_prepares",
+          "label": "Seller prepara",
+          "lane": "seller_ops",
+          "type": "process",
+          "system": "wms",
+          "actor": "seller",
+          "description": "Seller separa, embala e confirma prontidao para coleta."
+        },
+        "toNode": {
+          "id": "pickup",
+          "label": "Coleta",
+          "lane": "transport",
+          "type": "process",
+          "system": "tms",
+          "actor": "carrier",
+          "description": "Transportadora coleta o pacote no seller e registra evento."
+        }
+      },
+      {
+        "id": "connection-5",
+        "from": "pickup",
+        "to": "hub_arrival",
+        "label": "transferencia",
+        "fromNode": {
+          "id": "pickup",
+          "label": "Coleta",
+          "lane": "transport",
+          "type": "process",
+          "system": "tms",
+          "actor": "carrier",
+          "description": "Transportadora coleta o pacote no seller e registra evento."
+        },
+        "toNode": {
+          "id": "hub_arrival",
+          "label": "Hub",
+          "lane": "transport",
+          "type": "process",
+          "system": "tms",
+          "actor": "carrier",
+          "description": "Pacote chega ao hub regional para consolidacao."
+        }
+      },
+      {
+        "id": "connection-6",
+        "from": "hub_arrival",
+        "to": "sortation",
+        "label": "recebido no hub",
+        "fromNode": {
+          "id": "hub_arrival",
+          "label": "Hub",
+          "lane": "transport",
+          "type": "process",
+          "system": "tms",
+          "actor": "carrier",
+          "description": "Pacote chega ao hub regional para consolidacao."
+        },
+        "toNode": {
+          "id": "sortation",
+          "label": "Triagem",
+          "lane": "transport",
+          "type": "process",
+          "system": "tms",
+          "actor": "carrier",
+          "description": "Pacote e roteirizado para rota de entrega."
+        }
+      },
+      {
+        "id": "connection-7",
+        "from": "sortation",
+        "to": "last_mile",
+        "label": "rota definida",
+        "fromNode": {
+          "id": "sortation",
+          "label": "Triagem",
+          "lane": "transport",
+          "type": "process",
+          "system": "tms",
+          "actor": "carrier",
+          "description": "Pacote e roteirizado para rota de entrega."
+        },
+        "toNode": {
+          "id": "last_mile",
+          "label": "Last mile",
+          "lane": "transport",
+          "type": "process",
+          "system": "tracking",
+          "actor": "carrier",
+          "description": "Entrega sai para rota final com atualizacao ao cliente."
+        }
+      },
+      {
+        "id": "connection-8",
+        "from": "last_mile",
+        "to": "delivered",
+        "label": "entrega confirmada",
+        "fromNode": {
+          "id": "last_mile",
+          "label": "Last mile",
+          "lane": "transport",
+          "type": "process",
+          "system": "tracking",
+          "actor": "carrier",
+          "description": "Entrega sai para rota final com atualizacao ao cliente."
+        },
+        "toNode": {
+          "id": "delivered",
+          "label": "Cliente final",
+          "lane": "cx",
+          "type": "end",
+          "system": "tracking",
+          "actor": "buyer",
+          "description": "Pedido entregue e comunicacao de entrega concluida."
+        }
+      }
+    ],
+    "systems": [
+      {
+        "id": "oms",
+        "name": "Order Management System",
+        "owner": "Comercial",
+        "purpose": "Centraliza pedidos aprovados e status comerciais."
+      },
+      {
+        "id": "erp",
+        "name": "ERP Fiscal",
+        "owner": "Fiscal",
+        "purpose": "Emite nota fiscal e registra autorizacao."
+      },
+      {
+        "id": "wms",
+        "name": "WMS Seller",
+        "owner": "Seller Ops",
+        "purpose": "Controla separacao, embalagem e prontidao de coleta."
+      },
+      {
+        "id": "tms",
+        "name": "Transportation Management System",
+        "owner": "Logistica",
+        "purpose": "Orquestra etiqueta, coleta, hub, triagem e last mile."
+      },
+      {
+        "id": "tracking",
+        "name": "Tracking Portal",
+        "owner": "CX",
+        "purpose": "Comunica eventos de rastreio ao cliente final."
+      }
+    ],
+    "actors": [
+      {
+        "id": "buyer",
+        "name": "Cliente final",
+        "responsibility": "Receber pedido e acompanhar notificacoes."
+      },
+      {
+        "id": "seller",
+        "name": "Seller",
+        "responsibility": "Preparar produto, embalar e disponibilizar para coleta."
+      },
+      {
+        "id": "carrier",
+        "name": "Transportadora",
+        "responsibility": "Coletar, transferir, triar e entregar."
+      },
+      {
+        "id": "ops",
+        "name": "Control Tower",
+        "responsibility": "Monitorar excecoes, SLA e escalonamentos."
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule-001",
+        "title": "Pedido elegivel",
+        "description": "Somente pedidos aprovados e sem bloqueio antifraude entram no fluxo logistico."
+      },
+      {
+        "id": "rule-002",
+        "title": "Nota fiscal obrigatoria",
+        "description": "A etiqueta so pode ser emitida depois da nota fiscal autorizada."
+      },
+      {
+        "id": "rule-003",
+        "title": "Coleta com janela",
+        "description": "Coletas devem respeitar a janela acordada com o seller e gerar evento de tracking."
+      },
+      {
+        "id": "rule-004",
+        "title": "Excecao com dono",
+        "description": "Qualquer falha de integracao, atraso ou divergencia deve ter owner e proximo passo definidos."
+      }
+    ],
+    "slas": [
+      {
+        "id": "sla-001",
+        "name": "Emissao de nota fiscal",
+        "target": "Ate 15 minutos apos aprovacao",
+        "owner": "Fiscal"
+      },
+      {
+        "id": "sla-002",
+        "name": "Etiqueta disponivel",
+        "target": "Ate 5 minutos apos NF autorizada",
+        "owner": "Logistica"
+      },
+      {
+        "id": "sla-003",
+        "name": "Seller pronto para coleta",
+        "target": "Mesmo dia util para pedidos aprovados ate 14h",
+        "owner": "Seller Ops"
+      },
+      {
+        "id": "sla-004",
+        "name": "Triagem no hub",
+        "target": "Ate 6 horas apos chegada",
+        "owner": "Transportadora"
+      },
+      {
+        "id": "sla-005",
+        "name": "Last mile",
+        "target": "D+1 em capitais elegiveis",
+        "owner": "Transportadora"
+      }
+    ],
+    "risks": [
+      {
+        "id": "risk-001",
+        "title": "Falha na autorizacao fiscal",
+        "impact": "Atrasa emissao de etiqueta e coleta.",
+        "mitigation": "Monitorar rejeicoes no ERP e acionar fiscal em ate 10 minutos."
+      },
+      {
+        "id": "risk-002",
+        "title": "Seller nao prepara dentro da janela",
+        "impact": "Perda da coleta do dia.",
+        "mitigation": "Criar alerta de prontidao e fila de sellers criticos."
+      },
+      {
+        "id": "risk-003",
+        "title": "Triagem incorreta",
+        "impact": "Roteirizacao errada e atraso no last mile.",
+        "mitigation": "Validar leitura de etiqueta no hub e reconciliar divergencias."
+      },
+      {
+        "id": "risk-004",
+        "title": "Tracking incompleto",
+        "impact": "Aumento de contatos no atendimento.",
+        "mitigation": "Publicar eventos obrigatorios para CX a cada mudanca de status."
+      }
+    ],
+    "improvementQuestions": [
+      "Onde o fluxo gera mais espera entre sistemas?",
+      "Quais eventos deveriam abrir alerta automatico para a Control Tower?",
+      "Quais SLAs precisam de medicao diaria?",
+      "Que dados faltam para prever atraso antes da coleta?",
+      "Quais mensagens ao cliente reduzem contatos no suporte?"
+    ]
+  },
+  "insightsReport": {
+    "generatedAt": "2026-05-26T11:53:08.365Z",
+    "insights": [
+      {
+        "title": "Ponto de maior concentracao operacional",
+        "detail": "Transporte concentra 5 etapa(s), exigindo monitoramento mais proximo."
+      },
+      {
+        "title": "Qualidade estrutural do FlowSpec",
+        "detail": "O FlowSpec passou pelas validacoes estruturais obrigatorias."
+      },
+      {
+        "title": "Perguntas de melhoria",
+        "detail": "5 pergunta(s) foram preservadas para orientar a proxima iteracao operacional."
+      }
+    ],
+    "recommendedNextActions": [
+      "Adicionar metricas reais por etapa quando houver integracao com dados operacionais.",
+      "Definir owners para alertas automaticos em eventos de atraso.",
+      "Evoluir o publisher dry-run para um processo aprovado de publicacao controlada."
+    ]
+  }
+}</script>
+  <script type="text/babel">
+    const { flow, insightsReport } = JSON.parse(document.getElementById('flow-site-data').textContent);
+    const tabs = ['Fluxo Executivo', 'Manual Operacional', 'Fluxo Tecnico', 'Insights'];
+
+    function Badge({ children }) {
+      return <span className="inline-flex items-center rounded-md bg-white px-2 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">{children}</span>;
+    }
+
+    function Header() {
+      return (
+        <header className="border-b border-slate-200 bg-white">
+          <div className="mx-auto max-w-7xl px-5 py-6">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">FlowSite Factory Agents V1</p>
+                <h1 className="mt-2 text-3xl font-semibold text-slate-950 md:text-4xl">{flow.summary.title}</h1>
+                <p className="mt-2 max-w-3xl text-base text-slate-600">{flow.summary.subtitle}</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {flow.summary.audience.map((item) => <Badge key={item}>{item}</Badge>)}
+              </div>
+            </div>
+          </div>
+        </header>
+      );
+    }
+
+    function StepCards() {
+      return (
+        <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {flow.nodes.map((node, index) => (
+            <article key={node.id} className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-xs font-semibold uppercase text-slate-500">Etapa {index + 1}</p>
+                  <h3 className="mt-1 text-lg font-semibold text-slate-950">{node.label}</h3>
+                </div>
+                <Badge>{node.type}</Badge>
+              </div>
+              <p className="mt-3 text-sm leading-6 text-slate-600">{node.description}</p>
+              <div className="mt-4 flex flex-wrap gap-2 text-xs">
+                <Badge>Sistema: {node.system}</Badge>
+                <Badge>Ator: {node.actor}</Badge>
+              </div>
+            </article>
+          ))}
+        </section>
+      );
+    }
+
+    function LaneFlow() {
+      return (
+        <section className="flow-scroll overflow-x-auto rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="min-w-[980px] space-y-3">
+            {flow.lanes.map((lane) => (
+              <div key={lane.id} className="grid grid-cols-[160px_1fr] gap-3">
+                <div className="rounded-md bg-slate-100 px-3 py-3 text-sm font-semibold text-slate-700">{lane.name}</div>
+                <div className="flex min-h-16 items-center gap-3 rounded-md border border-slate-100 bg-slate-50 px-3 py-3">
+                  {lane.nodes.length === 0 ? (
+                    <span className="text-sm text-slate-400">Sem etapas nesta raia</span>
+                  ) : lane.nodes.map((node) => (
+                    <div key={node.id} className="min-w-36 rounded-md border border-emerald-200 bg-white px-3 py-2 shadow-sm">
+                      <p className="text-sm font-semibold text-slate-900">{node.label}</p>
+                      <p className="mt-1 text-xs text-slate-500">{node.system}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    }
+
+    function TechnicalFlow() {
+      return (
+        <section className="grid gap-4 lg:grid-cols-[1fr_360px]">
+          <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+            <h2 className="text-lg font-semibold">Nos tecnicos e conexoes</h2>
+            <div className="mt-4 space-y-3">
+              {flow.connections.map((connection) => (
+                <div key={connection.id} className="grid gap-2 rounded-md border border-slate-200 bg-slate-50 p-3 md:grid-cols-[1fr_auto_1fr] md:items-center">
+                  <div className="rounded-md bg-white p-3">
+                    <p className="text-sm font-semibold">{connection.fromNode.label}</p>
+                    <p className="text-xs text-slate-500">{connection.from}</p>
+                  </div>
+                  <div className="text-center text-sm font-medium text-emerald-700">→ {connection.label}</div>
+                  <div className="rounded-md bg-white p-3">
+                    <p className="text-sm font-semibold">{connection.toNode.label}</p>
+                    <p className="text-xs text-slate-500">{connection.to}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+            <h2 className="text-lg font-semibold">Sistemas</h2>
+            <div className="mt-4 space-y-3">
+              {flow.systems.map((system) => (
+                <div key={system.id} className="rounded-md border border-slate-200 p-3">
+                  <p className="font-semibold">{system.name}</p>
+                  <p className="mt-1 text-sm text-slate-600">{system.purpose}</p>
+                  <p className="mt-2 text-xs text-slate-500">Owner: {system.owner}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Manual() {
+      return (
+        <section className="grid gap-4 lg:grid-cols-3">
+          <Panel title="Regras operacionais" items={flow.rules} render={(item) => <><p className="font-semibold">{item.title}</p><p className="mt-1 text-sm text-slate-600">{item.description}</p></>} />
+          <Panel title="SLAs" items={flow.slas} render={(item) => <><p className="font-semibold">{item.name}</p><p className="mt-1 text-sm text-slate-600">{item.target}</p><p className="mt-2 text-xs text-slate-500">Owner: {item.owner}</p></>} />
+          <Panel title="Riscos" items={flow.risks} render={(item) => <><p className="font-semibold">{item.title}</p><p className="mt-1 text-sm text-slate-600">{item.impact}</p><p className="mt-2 text-xs text-emerald-700">{item.mitigation}</p></>} />
+        </section>
+      );
+    }
+
+    function Panel({ title, items, render }) {
+      return (
+        <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+          <h2 className="text-lg font-semibold">{title}</h2>
+          <div className="mt-4 space-y-3">
+            {items.map((item) => <div key={item.id || item.title || item.name} className="rounded-md border border-slate-200 p-3">{render(item)}</div>)}
+          </div>
+        </div>
+      );
+    }
+
+    function Insights() {
+      return (
+        <section className="grid gap-4 lg:grid-cols-[1fr_420px]">
+          <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+            <h2 className="text-lg font-semibold">Insights pos-entrega</h2>
+            <div className="mt-4 space-y-3">
+              {insightsReport.insights.map((insight) => (
+                <div key={insight.title} className="rounded-md border border-slate-200 p-3">
+                  <p className="font-semibold">{insight.title}</p>
+                  <p className="mt-1 text-sm text-slate-600">{insight.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+            <h2 className="text-lg font-semibold">Perguntas de melhoria</h2>
+            <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-slate-700">
+              {flow.improvementQuestions.map((question) => <li key={question}>{question}</li>)}
+            </ol>
+            <h3 className="mt-6 text-sm font-semibold uppercase text-slate-500">Proximas acoes recomendadas</h3>
+            <ul className="mt-3 space-y-2 text-sm text-slate-700">
+              {insightsReport.recommendedNextActions.map((action) => <li key={action} className="rounded-md bg-slate-50 p-2">{action}</li>)}
+            </ul>
+          </div>
+        </section>
+      );
+    }
+
+    function App() {
+      const [activeTab, setActiveTab] = React.useState(tabs[0]);
+      return (
+        <>
+          <Header />
+          <main className="mx-auto max-w-7xl px-5 py-6">
+            <section className="mb-6 rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+              <p className="text-sm font-semibold uppercase text-slate-500">Objetivo</p>
+              <p className="mt-2 text-slate-700">{flow.summary.objective}</p>
+            </section>
+            <nav className="mb-6 flex flex-wrap gap-2">
+              {tabs.map((tab) => (
+                <button key={tab} type="button" onClick={() => setActiveTab(tab)} className={(activeTab === tab ? 'bg-slate-950 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200') + ' rounded-md px-4 py-2 text-sm font-semibold shadow-sm'}>
+                  {tab}
+                </button>
+              ))}
+            </nav>
+            {activeTab === 'Fluxo Executivo' && <div className="space-y-6"><StepCards /><LaneFlow /></div>}
+            {activeTab === 'Manual Operacional' && <Manual />}
+            {activeTab === 'Fluxo Tecnico' && <TechnicalFlow />}
+            {activeTab === 'Insights' && <Insights />}
+          </main>
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
