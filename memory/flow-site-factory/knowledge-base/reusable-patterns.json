@@ -1,0 +1,27 @@
+{
+  "version": "1.1.0",
+  "systems": [
+    { "name": "OMS", "purpose": "Centralizar pedidos e status comerciais." },
+    { "name": "ERP", "purpose": "Controlar dados fiscais, financeiros ou cadastros mestres." },
+    { "name": "CRM", "purpose": "Registrar relacionamento, atendimento e historico do cliente." },
+    { "name": "TMS", "purpose": "Orquestrar transporte, tracking e excecoes logisticas." },
+    { "name": "Helpdesk", "purpose": "Gerenciar chamados, filas, prioridades e SLAs." }
+  ],
+  "risks": [
+    { "title": "Falha de integracao", "impact": "Interrompe a passagem de status entre sistemas.", "mitigation": "Criar alerta e owner para reprocessamento." },
+    { "title": "SLA sem medicao", "impact": "Impede priorizacao e escalonamento preventivo.", "mitigation": "Definir evento inicial, evento final e painel diario." },
+    { "title": "Owner indefinido", "impact": "Excecoes ficam sem resolucao clara.", "mitigation": "Registrar responsavel e proximo passo por tipo de excecao." }
+  ],
+  "slas": [
+    { "name": "Primeira resposta", "target": "Ate 15 minutos apos evento critico", "owner": "Operacao" },
+    { "name": "Processamento automatico", "target": "Ate 5 minutos apos entrada valida", "owner": "Tecnologia" },
+    { "name": "Resolucao de excecao", "target": "Mesmo dia util para casos prioritarios", "owner": "Gestao operacional" }
+  ],
+  "improvementQuestions": [
+    "Onde o fluxo gera espera ou retrabalho?",
+    "Quais eventos deveriam abrir alerta automatico?",
+    "Quais dados faltam para prever risco antes da falha?",
+    "Quais mensagens reduzem contato manual?",
+    "Quais SLAs precisam de medicao diaria?"
+  ]
+}

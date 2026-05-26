@@ -1,0 +1,18 @@
+{
+  "version": "1.1.0",
+  "guides": {
+    "title": "Use um nome claro e reconhecivel, como 'Onboarding de Sellers' ou 'Controle de Entregas'.",
+    "subtitle": "Explique em uma frase o escopo do fluxo.",
+    "objective": "Descreva a decisao ou alinhamento que a pagina deve facilitar.",
+    "audience": "Liste quem vai consumir ou operar o fluxo.",
+    "systems": "Inclua nome, owner e finalidade de cada sistema envolvido.",
+    "actors": "Inclua pessoas, areas ou parceiros responsaveis por executar ou decidir.",
+    "nodes": "Cada etapa deve ter label, raia, sistema, ator e uma descricao curta.",
+    "connections": "Conecte as etapas na ordem em que os eventos acontecem.",
+    "rules": "Registre politicas ou condicoes que mudam o comportamento do processo.",
+    "slas": "Defina alvo mensuravel e owner.",
+    "risks": "Descreva impacto e mitigacao pratica.",
+    "improvementQuestions": "Inclua perguntas que ajudem a melhorar a proxima versao do fluxo.",
+    "tags": "Use tags curtas para facilitar busca e reutilizacao."
+  }
+}

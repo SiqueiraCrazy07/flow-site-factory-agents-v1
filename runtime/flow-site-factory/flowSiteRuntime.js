@@ -1,11 +1,12 @@
 const fs = require('fs');
 const path = require('path');
-const { loadFlowSpec } = require('../../registry/agents/intakeAgent');
+const { loadFlowSpec, prepareFlowSpecForKnowledgeBase } = require('../../registry/agents/intakeAgent');
 const { buildFlowModel } = require('../../registry/agents/flowArchitectAgent');
 const { validateFlowSpec } = require('../../registry/agents/validationAgent');
 const { buildSite } = require('../../registry/agents/siteBuilderAgent');
 const { createPublishPlan } = require('../../registry/agents/publisherAgent');
 const { generateInsights } = require('../../registry/agents/insightAgent');
+const { saveFlowToKnowledgeBase } = require('../../registry/agents/knowledgeBaseAgent');
 
 const ROOT_DIR = path.resolve(__dirname, '..', '..');
 const DEFAULT_FLOW_SPEC_PATH = path.join(ROOT_DIR, 'projects', 'flow-site-factory', 'demos', 'logistics-demo', 'flowspec.json');
@@ -70,6 +71,7 @@ function runFlowSiteFactory(options = {}) {
   }
 
   const flowModel = buildFlowModel(intake.flowSpec);
+  const knowledgeBaseResult = saveFlowToKnowledgeBase(prepareFlowSpecForKnowledgeBase(intake.flowSpec));
   const insightsReport = generateInsights(flowModel, validationReport);
   const siteResult = buildSite({ flowModel, insightsReport, outputPath: sitePath });
   const publishPlan = createPublishPlan({ sitePath, outputDir: PUBLISHED_SITES_DIR, dryRun: true });
@@ -90,6 +92,8 @@ function runFlowSiteFactory(options = {}) {
     sitePath,
     validationReportPath,
     memoryPath,
+    knowledgeBaseFlowPath: knowledgeBaseResult.flowPath,
+    knowledgeBaseIndexPath: knowledgeBaseResult.indexPath,
     publishPlanPath: publishPlan.recordPath,
     site: siteResult
   };
@@ -100,6 +104,8 @@ function runFlowSiteFactory(options = {}) {
     executionLogPath,
     validationReportPath,
     memoryPath,
+    knowledgeBaseFlowPath: knowledgeBaseResult.flowPath,
+    knowledgeBaseIndexPath: knowledgeBaseResult.indexPath,
     publishPlanPath: publishPlan.recordPath,
     sitePath,
     validationReport,

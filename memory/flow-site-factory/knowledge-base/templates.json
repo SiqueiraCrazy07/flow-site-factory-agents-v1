@@ -1,0 +1,31 @@
+{
+  "version": "1.1.0",
+  "templates": [
+    {
+      "id": "logistics-control-tower",
+      "name": "Torre de controle logistica",
+      "tags": ["logistica", "tracking", "sla", "cx"],
+      "description": "Modelo para pedido, faturamento, coleta, hub, last mile e entrega.",
+      "suggestedLanes": ["Comercial", "Fiscal", "Seller Ops", "Transporte", "CX"],
+      "suggestedSystems": ["OMS", "ERP Fiscal", "WMS", "TMS", "Tracking Portal"],
+      "suggestedQuestions": [
+        "Onde o fluxo gera mais espera entre sistemas?",
+        "Quais eventos deveriam abrir alerta automatico?",
+        "Que dados faltam para prever atraso?"
+      ]
+    },
+    {
+      "id": "support-escalation",
+      "name": "Escalonamento de atendimento",
+      "tags": ["atendimento", "suporte", "sla", "cx"],
+      "description": "Modelo para triagem, priorizacao, resolucao e aprendizado de chamados.",
+      "suggestedLanes": ["Cliente", "Atendimento", "Especialista", "Gestao"],
+      "suggestedSystems": ["Helpdesk", "CRM", "Base de conhecimento"],
+      "suggestedQuestions": [
+        "Quais motivos geram mais reabertura?",
+        "Quais SLAs precisam de alerta preventivo?",
+        "Que artigos reduzem contato repetido?"
+      ]
+    }
+  ]
+}

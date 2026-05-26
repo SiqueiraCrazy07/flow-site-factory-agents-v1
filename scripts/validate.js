@@ -5,8 +5,16 @@ const rootDir = path.resolve(__dirname, '..');
 const packagePath = path.join(rootDir, 'package.json');
 const flowSpecPath = path.join(rootDir, 'projects', 'flow-site-factory', 'demos', 'logistics-demo', 'flowspec.json');
 const indexPath = path.join(rootDir, 'projects', 'flow-site-factory', 'demos', 'logistics-demo', 'index.html');
+const consolePath = path.join(rootDir, 'projects', 'flow-site-factory', 'console', 'index.html');
+const consoleReadmePath = path.join(rootDir, 'projects', 'flow-site-factory', 'console', 'README.md');
 const docsPath = path.join(rootDir, 'docs', 'flow-site-factory.md');
 const readmePath = path.join(rootDir, 'README.md');
+const knowledgeBaseAgentPath = path.join(rootDir, 'registry', 'agents', 'knowledgeBaseAgent.js');
+const knowledgeBaseDir = path.join(rootDir, 'memory', 'flow-site-factory', 'knowledge-base');
+const knowledgeBaseIndexPath = path.join(knowledgeBaseDir, 'index.json');
+const knowledgeBaseTemplatesPath = path.join(knowledgeBaseDir, 'templates.json');
+const knowledgeBaseFieldGuidesPath = path.join(knowledgeBaseDir, 'field-guides.json');
+const knowledgeBaseReusablePatternsPath = path.join(knowledgeBaseDir, 'reusable-patterns.json');
 
 const errors = [];
 
@@ -28,8 +36,19 @@ assert(fs.existsSync(flowSpecPath), 'FlowSpec must exist.');
 assert(fs.existsSync(docsPath), 'docs/flow-site-factory.md must exist.');
 assert(fs.existsSync(readmePath), 'README.md must exist.');
 assert(fs.existsSync(indexPath), 'index.html must exist after build.');
+assert(fs.existsSync(consolePath), 'Factory Console index.html must exist.');
+assert(fs.existsSync(consoleReadmePath), 'Factory Console README.md must exist.');
+assert(fs.existsSync(knowledgeBaseAgentPath), 'knowledgeBaseAgent.js must exist.');
+assert(fs.existsSync(knowledgeBaseIndexPath), 'knowledge-base/index.json must exist.');
+assert(fs.existsSync(knowledgeBaseTemplatesPath), 'knowledge-base/templates.json must exist.');
+assert(fs.existsSync(knowledgeBaseFieldGuidesPath), 'knowledge-base/field-guides.json must exist.');
+assert(fs.existsSync(knowledgeBaseReusablePatternsPath), 'knowledge-base/reusable-patterns.json must exist.');
 
 const flowSpec = fs.existsSync(flowSpecPath) ? readJson(flowSpecPath, 'FlowSpec') : null;
+const knowledgeBaseIndex = fs.existsSync(knowledgeBaseIndexPath) ? readJson(knowledgeBaseIndexPath, 'Knowledge base index') : null;
+const knowledgeBaseTemplates = fs.existsSync(knowledgeBaseTemplatesPath) ? readJson(knowledgeBaseTemplatesPath, 'Knowledge base templates') : null;
+const knowledgeBaseFieldGuides = fs.existsSync(knowledgeBaseFieldGuidesPath) ? readJson(knowledgeBaseFieldGuidesPath, 'Knowledge base field guides') : null;
+const knowledgeBaseReusablePatterns = fs.existsSync(knowledgeBaseReusablePatternsPath) ? readJson(knowledgeBaseReusablePatternsPath, 'Knowledge base reusable patterns') : null;
 
 if (flowSpec) {
   assert(Boolean(flowSpec.title), 'FlowSpec title is required.');
@@ -40,6 +59,24 @@ if (flowSpec) {
   for (const connection of flowSpec.connections || []) {
     assert(nodeIds.has(connection.from), `Connection from ${connection.from} must point to an existing node.`);
     assert(nodeIds.has(connection.to), `Connection to ${connection.to} must point to an existing node.`);
+  }
+}
+
+if (knowledgeBaseIndex) {
+  assert(Array.isArray(knowledgeBaseIndex.flows), 'Knowledge base index flows must be an array.');
+}
+
+if (knowledgeBaseTemplates) {
+  assert(Array.isArray(knowledgeBaseTemplates.templates), 'Knowledge base templates must be an array.');
+}
+
+if (knowledgeBaseFieldGuides) {
+  assert(knowledgeBaseFieldGuides.guides && typeof knowledgeBaseFieldGuides.guides === 'object', 'Knowledge base field guides must contain guides object.');
+}
+
+if (knowledgeBaseReusablePatterns) {
+  for (const field of ['systems', 'risks', 'slas', 'improvementQuestions']) {
+    assert(Array.isArray(knowledgeBaseReusablePatterns[field]), `Knowledge base reusable patterns ${field} must be an array.`);
   }
 }
 
