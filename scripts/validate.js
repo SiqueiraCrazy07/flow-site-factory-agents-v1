@@ -49,6 +49,7 @@ const knowledgeBaseIndex = fs.existsSync(knowledgeBaseIndexPath) ? readJson(know
 const knowledgeBaseTemplates = fs.existsSync(knowledgeBaseTemplatesPath) ? readJson(knowledgeBaseTemplatesPath, 'Knowledge base templates') : null;
 const knowledgeBaseFieldGuides = fs.existsSync(knowledgeBaseFieldGuidesPath) ? readJson(knowledgeBaseFieldGuidesPath, 'Knowledge base field guides') : null;
 const knowledgeBaseReusablePatterns = fs.existsSync(knowledgeBaseReusablePatternsPath) ? readJson(knowledgeBaseReusablePatternsPath, 'Knowledge base reusable patterns') : null;
+const generatedHtml = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, 'utf8') : '';
 
 if (flowSpec) {
   assert(Boolean(flowSpec.title), 'FlowSpec title is required.');
@@ -77,6 +78,12 @@ if (knowledgeBaseFieldGuides) {
 if (knowledgeBaseReusablePatterns) {
   for (const field of ['systems', 'risks', 'slas', 'improvementQuestions']) {
     assert(Array.isArray(knowledgeBaseReusablePatterns[field]), `Knowledge base reusable patterns ${field} must be an array.`);
+  }
+}
+
+if (generatedHtml) {
+  for (const text of ['Fluxo Executivo', 'Manual Operacional', 'Fluxo Técnico', 'Insights', 'Gerado pelo FlowSite Factory Agents V1']) {
+    assert(generatedHtml.includes(text), `Generated index.html must contain "${text}".`);
   }
 }
 

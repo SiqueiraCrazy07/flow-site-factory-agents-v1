@@ -6,6 +6,8 @@ A V1 gera uma demo HTML standalone com visual executivo, abas de navegacao e alt
 
 A V1.1 adiciona a Factory Console para criar FlowSpecs no navegador e a Knowledge Base para salvar fluxos validados como referencia reutilizavel.
 
+A V1.2 define o Standard UX Envios Layout Template como modelo visual oficial. Todo FlowSpec valido gera 3 paginas principais: Fluxo Executivo, Manual Operacional e Fluxo Técnico. Insights continua como aba complementar.
+
 ## Estrutura
 
 - `demos/logistics-demo/`: demo local de fluxo logistico.
@@ -37,6 +39,8 @@ Abra `projects/flow-site-factory/console/index.html` no navegador. Preencha o fo
 
 A Console e diferente do site gerado: ela cria o FlowSpec. O site gerado apresenta o fluxo em formato executivo.
 
+Depois do preenchimento, os dados da Console alimentam automaticamente as 3 paginas principais do site padrao: Fluxo Executivo, Manual Operacional e Fluxo Técnico.
+
 ## Validacao
 
 ```bash
@@ -56,4 +60,4 @@ Quando o runtime valida um FlowSpec, ele salva uma copia em `memory/flow-site-fa
 
 Os agentes sao deterministico nesta versao inicial. Eles nao chamam IA externa, nao dependem de backend e nao publicam conteudo real.
 
-Limitacoes da V1.1: a Console nao persiste diretamente no repositorio, as sugestoes sao locais e deterministicamente calculadas, e a publicacao continua em modo dry-run.
+Limitacoes da V1.2: a Console nao persiste diretamente no repositorio, as sugestoes sao locais e deterministicamente calculadas, e a publicacao continua em modo dry-run.

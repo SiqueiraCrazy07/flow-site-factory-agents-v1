@@ -1,8 +1,10 @@
 # FlowSite Factory
 
-FlowSite Factory Agents V1.1 e um modulo standalone para converter um FlowSpec JSON em uma pagina HTML de apresentacao operacional. A demo gerada usa layout executivo, tema claro/escuro e secoes visuais para fluxo, manual, arquitetura tecnica e insights.
+FlowSite Factory Agents V1.2 e um modulo standalone para converter um FlowSpec JSON em uma pagina HTML de apresentacao operacional. A demo gerada usa o Standard UX Envios Layout Template, com tema claro/escuro e secoes visuais para fluxo, manual, arquitetura tecnica e insights.
 
-A V1.1 adiciona a Factory Console e a Knowledge Base. A Console ajuda uma pessoa a montar um FlowSpec no navegador. A Knowledge Base salva fluxos validados para reutilizacao futura.
+A V1.1 adicionou a Factory Console e a Knowledge Base. A Console ajuda uma pessoa a montar um FlowSpec no navegador. A Knowledge Base salva fluxos validados para reutilizacao futura.
+
+A V1.2 padroniza o modelo visual oficial inspirado no layout UX Envios. Todo FlowSpec valido gera 3 paginas principais: Fluxo Executivo, Manual Operacional e Fluxo Técnico. Insights permanece como aba complementar.
 
 ## FlowSpec
 
@@ -45,16 +47,16 @@ npm run console
 
 O script `scripts/validate.js` valida a existencia dos arquivos principais, o JSON do FlowSpec, campos obrigatorios, conexoes e a presenca do HTML depois do build.
 
-## Layout da demo
+## Standard UX Envios Layout Template
 
-O `siteBuilderAgent` mantem o FlowSpec como fonte declarativa dos dados e renderiza:
+O `siteBuilderAgent` mantem o FlowSpec como fonte declarativa dos dados e renderiza o modelo padrao oficial:
 
-- header institucional com titulo, subtitulo, publico-alvo e botao de tema claro/escuro;
-- abas visuais para fluxo executivo, manual operacional, fluxo tecnico e insights;
-- raias executivas com cards por etapa, ator e sistema;
-- manual operacional separado em Regras, SLAs e Riscos;
-- fluxo tecnico com nos conectados e labels de conexao;
-- cards de insights pos-entrega, perguntas de melhoria e proximos passos;
+- header institucional forte com titulo, subtitulo, objetivo, publico-alvo e botao de tema claro/escuro;
+- abas no topo para as 3 paginas principais: Fluxo Executivo, Manual Operacional e Fluxo Técnico;
+- aba Insights como complemento;
+- Fluxo Executivo com raias, cards numerados, sistemas, atores e camada transversal de monitoramento/SLA quando houver dados;
+- Manual Operacional com regras, SLAs, riscos, boas praticas derivadas, responsabilidades derivadas dos atores e sistemas envolvidos;
+- Fluxo Técnico com canvas visual, nos clicaveis, conexoes rotuladas e painel lateral de detalhes;
 - footer indicando geracao pelo FlowSite Factory Agents V1.
 
 ## Factory Console
@@ -62,6 +64,8 @@ O `siteBuilderAgent` mantem o FlowSpec como fonte declarativa dos dados e render
 A Factory Console fica em `projects/flow-site-factory/console/index.html` e e um HTML standalone com Tailwind CDN, React CDN e Babel CDN.
 
 Ela e a ferramenta de criacao. A pessoa preenche nome do projeto, subtitulo, objetivo, publico, sistemas, atores, etapas, conexoes, regras, SLAs, riscos, perguntas de melhoria e tags. A pagina mostra um checklist, sugestoes baseadas em exemplos locais, previa do FlowSpec, botao para copiar JSON e botao para baixar JSON.
+
+A Console tambem explica que os dados preenchidos alimentam automaticamente as 3 paginas principais do site padrao: Fluxo Executivo, Manual Operacional e Fluxo Técnico.
 
 Como a Console e standalone, ela nao grava diretamente no repositorio. Para persistir um fluxo, copie ou baixe o FlowSpec e use o runtime/agentes com esse JSON na pasta correta.
 
@@ -81,7 +85,7 @@ O `knowledgeBaseAgent` oferece inicializacao, listagem, salvamento, busca de sim
 
 Factory Console e a interface para criar o FlowSpec. Generated Flow Site e o site executivo final gerado a partir de um FlowSpec validado.
 
-## Limitacoes da V1.1
+## Limitacoes da V1.2
 
 - A Console nao escreve arquivos diretamente no repositorio.
 - Sugestoes sao deterministicas e dependem da base local.

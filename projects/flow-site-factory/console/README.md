@@ -4,6 +4,8 @@ A Factory Console e uma pagina HTML standalone para criar FlowSpecs no navegador
 
 Abra `projects/flow-site-factory/console/index.html` em um browser, preencha o formulario guiado e use os botoes para copiar ou baixar o JSON gerado.
 
+Na V1.2, o site gerado usa o Standard UX Envios Layout Template. Apos preencher os campos, o sistema gera automaticamente as 3 paginas principais do site padrao: Fluxo Executivo, Manual Operacional e Fluxo Técnico.
+
 ## Como preencher
 
 - Nome, subtitulo e objetivo explicam o fluxo.
@@ -11,6 +13,7 @@ Abra `projects/flow-site-factory/console/index.html` em um browser, preencha o f
 - Etapas usam o formato `id | label | raia | tipo | sistema | ator | descricao curta`.
 - Conexoes usam `etapa_origem | etapa_destino | label da conexao`.
 - Regras, SLAs, riscos e perguntas de melhoria ajudam a transformar o fluxo em material reutilizavel.
+- Os mesmos dados alimentam as 3 paginas principais: visao executiva, manual de operacao e canvas tecnico.
 
 ## Persistencia
 
@@ -27,4 +30,4 @@ Fluxos antigos ficam indexados na knowledge base. Eles podem ser consultados com
 
 ## Limitacoes
 
-A V1.1 nao usa IA externa e nao salva arquivos diretamente a partir do navegador. A persistencia real acontece quando o runtime processa um FlowSpec validado.
+A V1.2 nao usa IA externa e nao salva arquivos diretamente a partir do navegador. A persistencia real acontece quando o runtime processa um FlowSpec validado.

@@ -1,4 +1,4 @@
-# FlowSite Factory Agents V1.1
+# FlowSite Factory Agents V1.2
 
 Modulo standalone para gerar sites de fluxo operacional a partir de um FlowSpec JSON declarativo.
 
@@ -14,7 +14,9 @@ Transformar um FlowSpec em uma pagina HTML pronta para apresentacao, contendo:
 - regras, SLAs e riscos;
 - insights pos-build.
 
-A V1.1 tambem inclui uma Factory Console para montar FlowSpecs no navegador e uma knowledge base local para armazenar fluxos validados e reutiliza-los como referencia.
+A V1.1 inclui uma Factory Console para montar FlowSpecs no navegador e uma knowledge base local para armazenar fluxos validados e reutiliza-los como referencia.
+
+A V1.2 define o Standard UX Envios Layout Template como modelo oficial do site gerado. Todo FlowSpec valido passa a gerar uma pagina standalone com 3 paginas principais: Fluxo Executivo, Manual Operacional e Fluxo Técnico. A aba Insights continua como complemento.
 
 ## Como Rodar
 
@@ -73,13 +75,23 @@ Factory Console e a ferramenta de criacao: ajuda uma pessoa a preencher campos, 
 
 Generated Flow Site e o resultado final: uma pagina standalone de apresentacao executiva criada a partir de um FlowSpec validado.
 
+## Standard UX Envios Layout Template
+
+O layout oficial da V1.2 e inspirado no exemplo UX Envios. Ele padroniza header institucional, abas no topo, dark mode, fluxo executivo em raias, manual operacional com cards estruturados e fluxo tecnico com canvas, nos clicaveis, conexoes e painel de detalhes.
+
+As 3 paginas principais sao:
+
+- Fluxo Executivo: objetivo, publico, raias, cards numerados, sistemas, atores e monitoramento/SLA.
+- Manual Operacional: regras, SLAs, riscos, boas praticas derivadas, responsabilidades e sistemas.
+- Fluxo Técnico: canvas visual, nos em sequencia, labels de conexao e painel lateral com detalhes do no selecionado.
+
 ## Knowledge Base
 
 Depois que o runtime valida um FlowSpec, ele salva uma copia em `memory/flow-site-factory/knowledge-base/flows/` e atualiza `memory/flow-site-factory/knowledge-base/index.json`. Fluxos antigos podem ser listados com `npm run kb:list` e usados como referencia para novos fluxos.
 
-A similaridade da V1.1 e deterministica, baseada em tags, sistemas, atores, palavras do titulo e etapas parecidas. Nao ha chamada a IA externa.
+A similaridade e deterministica, baseada em tags, sistemas, atores, palavras do titulo e etapas parecidas. Nao ha chamada a IA externa.
 
-## Limitacoes da V1.1
+## Limitacoes da V1.2
 
 A Console e standalone e nao grava diretamente no repositorio. Para persistir, copie ou baixe o JSON e rode o runtime com o FlowSpec na pasta esperada. As sugestoes dependem dos exemplos e padroes salvos localmente.
 
