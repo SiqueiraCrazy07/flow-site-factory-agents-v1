@@ -1,8 +1,8 @@
 # FlowSite Factory
 
-FlowSite Factory Agents V1.4 e um modulo standalone para converter um FlowSpec JSON em uma pagina HTML de apresentacao operacional e em um portal web estatico publicavel.
+FlowSite Factory Agents V1.5 e um modulo standalone para converter um FlowSpec JSON em uma pagina HTML de apresentacao operacional e em um portal web estatico publicavel.
 
-A demo gerada usa o Standard UX Envios Layout Template, com tema claro/escuro e secoes visuais para fluxo, manual, arquitetura tecnica e insights. A V1.3 adicionou o Web Portal em `public/`, reunindo Factory Console, demo gerada e Knowledge Base. A V1.4 adiciona o workflow de GitHub Pages para publicar `public/` em etapa posterior.
+A demo gerada usa o Standard UX Envios Layout Template, com tema claro/escuro e secoes visuais para fluxo, manual, arquitetura tecnica e insights. A V1.3 adicionou o Web Portal em `public/`, reunindo Factory Console, demo gerada e Knowledge Base. A V1.4 adicionou o workflow de GitHub Pages. A V1.5 adiciona o Autonomous GitHub Publisher Agent para preparar repositorio, remote e push com dry-run por padrao.
 
 ## FlowSpec
 
@@ -35,6 +35,7 @@ npm test
 npm run kb:init
 npm run kb:list
 npm run publish:dry-run
+npm run publish:auto:dry-run
 ```
 
 ## Factory Console, Site Gerado e Web Portal
@@ -86,6 +87,28 @@ Depois publica a pasta `public/` usando `actions/configure-pages`, `actions/uplo
 
 Para usar no GitHub, configure `Settings > Pages > Source: GitHub Actions`. Depois do push na `main`, o link final aparece na aba Actions ou em `Settings > Pages`.
 
+## Autonomous GitHub Publisher Agent
+
+O agente `registry/agents/githubPublisherAgent.js` permite automatizar o preparo da publicacao no GitHub. Ele pode:
+
+- validar `.env` e configuracao local;
+- verificar se o repositorio existe;
+- criar o repositorio quando necessario;
+- configurar `remote origin`;
+- garantir branch `main`;
+- executar push;
+- registrar planos e resultados em `runtime-data/flow-site-factory/published-sites/`.
+
+Dry-run e o padrao. Sem `--execute`, o agente nao cria repositorio, nao altera remote e nao faz push. A execucao real exige:
+
+```bash
+npm run publish:auto:execute
+```
+
+Crie um `.env` local a partir de `.env.example`. Nunca commite `.env`; o `.gitignore` bloqueia `.env` e `.env.*`, preservando apenas `.env.example`. Tokens nao devem ser salvos em logs e qualquer exibicao deve ser mascarada.
+
+O GitHub Pages continua usando o workflow da V1.4. Dependendo da conta e permissoes, pode ser necessario confirmar `Settings > Pages > Source: GitHub Actions` no GitHub.
+
 ## Knowledge Base
 
 A base fica em `memory/flow-site-factory/knowledge-base/`:
@@ -96,9 +119,9 @@ A base fica em `memory/flow-site-factory/knowledge-base/`:
 - `field-guides.json`: guias de preenchimento por campo;
 - `reusable-patterns.json`: padroes de sistemas, riscos, SLAs e perguntas.
 
-## Limitacoes da V1.4
+## Limitacoes da V1.5
 
 - A Console nao escreve arquivos diretamente no repositorio.
 - Sugestoes sao deterministicas e dependem da base local.
 - O portal e estatico.
-- A publicacao real depende de push manual e configuracao do GitHub Pages.
+- A publicacao real depende de `.env`, `--execute`, permissoes do token e configuracao do GitHub Pages.

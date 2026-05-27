@@ -2,7 +2,7 @@
 
 Projeto standalone para fabricar sites de fluxo operacional a partir de FlowSpecs.
 
-A V1.4 inclui Factory Console, Knowledge Base, site gerado no Standard UX Envios Layout Template, Web Portal estatico em `public/` e workflow de GitHub Pages para publicacao posterior.
+A V1.5 inclui Factory Console, Knowledge Base, site gerado no Standard UX Envios Layout Template, Web Portal estatico em `public/`, workflow de GitHub Pages e Autonomous GitHub Publisher Agent.
 
 ## Estrutura
 
@@ -80,3 +80,19 @@ O dry-run nao publica nada. Ele valida `public/`, lista os arquivos que seriam p
 O workflow `.github/workflows/deploy-pages.yml` publica a pasta `public/` quando houver push na branch `main` ou execucao manual pela aba Actions.
 
 Antes de usar, configure no GitHub: `Settings > Pages > Source: GitHub Actions`. Depois do push, o workflow roda `build:demo`, `build:portal` e `validate`; o link final aparece na aba Actions ou em `Settings > Pages`.
+
+## Autonomous GitHub Publisher
+
+Configure `.env` local a partir de `.env.example` com `GITHUB_TOKEN`, `GITHUB_OWNER`, `GITHUB_REPO`, `GITHUB_VISIBILITY` e `GITHUB_DEFAULT_BRANCH`.
+
+```bash
+npm run publish:auto:dry-run
+```
+
+Dry-run e o padrao e nao cria repositorio, nao muda remote e nao faz push. A execucao real exige:
+
+```bash
+npm run publish:auto:execute
+```
+
+O agente pode criar o repositorio, configurar `origin`, garantir branch `main` e fazer push. Tokens nunca devem ser commitados. O GitHub Pages continua usando o workflow da V1.4 e pode exigir confirmacao manual em `Settings > Pages`.

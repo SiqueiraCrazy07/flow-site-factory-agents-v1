@@ -61,7 +61,7 @@ const plan = {
     'Record the page_url from the Actions run or Settings > Pages.'
   ],
   published: false,
-  note: 'No files were uploaded. In V1.4, real publication is expected through GitHub Actions after a manual push and GitHub Pages configuration.'
+  note: 'No files were uploaded. In V1.5, real publication still uses the GitHub Actions workflow introduced in V1.4 after a manual push and GitHub Pages configuration.'
 };
 
 const planPath = path.join(publishedSitesDir, `portal-publish-plan-${Date.now()}.json`);
@@ -73,4 +73,4 @@ console.log('Files that would be published:');
 for (const file of filesToPublish) {
   console.log(`- ${file.path} (${file.bytes} bytes)`);
 }
-console.log('Real publication in V1.4 is expected through GitHub Actions after a manual push and GitHub Pages configuration.');
+console.log('Real publication in V1.5 still uses the GitHub Actions workflow introduced in V1.4 after a manual push and GitHub Pages configuration.');

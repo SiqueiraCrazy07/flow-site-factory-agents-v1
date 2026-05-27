@@ -1,0 +1,40 @@
+{
+  "mode": "dry-run",
+  "repo": "flow-site-factory-agents-v1",
+  "owner": "",
+  "visibility": "public",
+  "createdAt": "2026-05-27T14:06:15.590Z",
+  "remoteUrl": null,
+  "safeConfig": {
+    "owner": "",
+    "repo": "flow-site-factory-agents-v1",
+    "visibility": "public",
+    "defaultBranch": "main",
+    "tokenConfigured": false
+  },
+  "plannedActions": [
+    "Validate local project configuration.",
+    "Validate GitHub publisher configuration.",
+    "Check whether target repository exists.",
+    "Create repository if it does not exist.",
+    "Configure git remote origin.",
+    "Ensure branch main.",
+    "Push main to origin.",
+    "Use GitHub Pages workflow from .github/workflows/deploy-pages.yml."
+  ],
+  "executedActions": [
+    "Local project validation passed."
+  ],
+  "skippedActions": [
+    "Execution skipped because publisher configuration is invalid."
+  ],
+  "warnings": [
+    "GITHUB_TOKEN is not set. Dry-run can continue, but --execute requires a token."
+  ],
+  "nextSteps": [
+    "Confirm GitHub repository Settings > Pages > Source is set to GitHub Actions.",
+    "Push to main with --execute only when ready.",
+    "Open the Actions tab and inspect the Deploy GitHub Pages workflow.",
+    "Copy the final page_url from the workflow output or Settings > Pages."
+  ]
+}

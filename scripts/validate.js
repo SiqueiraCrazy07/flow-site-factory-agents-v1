@@ -10,6 +10,10 @@ const consoleReadmePath = path.join(rootDir, 'projects', 'flow-site-factory', 'c
 const docsPath = path.join(rootDir, 'docs', 'flow-site-factory.md');
 const readmePath = path.join(rootDir, 'README.md');
 const knowledgeBaseAgentPath = path.join(rootDir, 'registry', 'agents', 'knowledgeBaseAgent.js');
+const githubPublisherAgentPath = path.join(rootDir, 'registry', 'agents', 'githubPublisherAgent.js');
+const publishAutoPath = path.join(rootDir, 'scripts', 'publishAuto.js');
+const envExamplePath = path.join(rootDir, '.env.example');
+const gitignorePath = path.join(rootDir, '.gitignore');
 const knowledgeBaseDir = path.join(rootDir, 'memory', 'flow-site-factory', 'knowledge-base');
 const knowledgeBaseIndexPath = path.join(knowledgeBaseDir, 'index.json');
 const knowledgeBaseTemplatesPath = path.join(knowledgeBaseDir, 'templates.json');
@@ -49,6 +53,10 @@ assert(fs.existsSync(indexPath), 'index.html must exist after build.');
 assert(fs.existsSync(consolePath), 'Factory Console index.html must exist.');
 assert(fs.existsSync(consoleReadmePath), 'Factory Console README.md must exist.');
 assert(fs.existsSync(knowledgeBaseAgentPath), 'knowledgeBaseAgent.js must exist.');
+assert(fs.existsSync(githubPublisherAgentPath), 'githubPublisherAgent.js must exist.');
+assert(fs.existsSync(publishAutoPath), 'scripts/publishAuto.js must exist.');
+assert(fs.existsSync(envExamplePath), '.env.example must exist.');
+assert(fs.existsSync(gitignorePath), '.gitignore must exist.');
 assert(fs.existsSync(knowledgeBaseIndexPath), 'knowledge-base/index.json must exist.');
 assert(fs.existsSync(knowledgeBaseTemplatesPath), 'knowledge-base/templates.json must exist.');
 assert(fs.existsSync(knowledgeBaseFieldGuidesPath), 'knowledge-base/field-guides.json must exist.');
@@ -61,6 +69,7 @@ assert(fs.existsSync(publicNojekyllPath), 'public/.nojekyll must exist after bui
 assert(fs.existsSync(deployPagesWorkflowPath), '.github/workflows/deploy-pages.yml must exist.');
 
 const flowSpec = fs.existsSync(flowSpecPath) ? readJson(flowSpecPath, 'FlowSpec') : null;
+const packageJson = fs.existsSync(packagePath) ? readJson(packagePath, 'package.json') : null;
 const knowledgeBaseIndex = fs.existsSync(knowledgeBaseIndexPath) ? readJson(knowledgeBaseIndexPath, 'Knowledge base index') : null;
 const knowledgeBaseTemplates = fs.existsSync(knowledgeBaseTemplatesPath) ? readJson(knowledgeBaseTemplatesPath, 'Knowledge base templates') : null;
 const knowledgeBaseFieldGuides = fs.existsSync(knowledgeBaseFieldGuidesPath) ? readJson(knowledgeBaseFieldGuidesPath, 'Knowledge base field guides') : null;
@@ -68,6 +77,17 @@ const knowledgeBaseReusablePatterns = fs.existsSync(knowledgeBaseReusablePattern
 const generatedHtml = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, 'utf8') : '';
 const publicIndexHtml = fs.existsSync(publicIndexPath) ? fs.readFileSync(publicIndexPath, 'utf8') : '';
 const deployPagesWorkflow = fs.existsSync(deployPagesWorkflowPath) ? fs.readFileSync(deployPagesWorkflowPath, 'utf8') : '';
+const gitignore = fs.existsSync(gitignorePath) ? fs.readFileSync(gitignorePath, 'utf8') : '';
+
+if (packageJson) {
+  for (const scriptName of ['publish:auto', 'publish:auto:dry-run', 'publish:auto:execute']) {
+    assert(packageJson.scripts && packageJson.scripts[scriptName], `package.json must contain ${scriptName} script.`);
+  }
+}
+
+if (gitignore) {
+  assert(gitignore.split(/\r?\n/).includes('.env'), '.gitignore must contain .env.');
+}
 
 if (flowSpec) {
   assert(Boolean(flowSpec.title), 'FlowSpec title is required.');
