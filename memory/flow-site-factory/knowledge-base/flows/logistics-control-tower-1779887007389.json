@@ -1,0 +1,303 @@
+{
+  "savedAt": "2026-05-27T13:03:27.389Z",
+  "flowSpec": {
+    "title": "Logistics Control Tower",
+    "subtitle": "Fluxo operacional mockado para pedido, faturamento, coleta e entrega last mile.",
+    "audience": [
+      "Operacoes logisticas",
+      "Customer Experience",
+      "Lideranca executiva",
+      "Times de produto e tecnologia"
+    ],
+    "objective": "Apresentar um fluxo ponta a ponta para acompanhar pedidos aprovados ate a entrega ao cliente final, destacando responsabilidades, sistemas, SLAs, riscos e oportunidades de melhoria.",
+    "systems": [
+      {
+        "id": "oms",
+        "name": "Order Management System",
+        "owner": "Comercial",
+        "purpose": "Centraliza pedidos aprovados e status comerciais."
+      },
+      {
+        "id": "erp",
+        "name": "ERP Fiscal",
+        "owner": "Fiscal",
+        "purpose": "Emite nota fiscal e registra autorizacao."
+      },
+      {
+        "id": "wms",
+        "name": "WMS Seller",
+        "owner": "Seller Ops",
+        "purpose": "Controla separacao, embalagem e prontidao de coleta."
+      },
+      {
+        "id": "tms",
+        "name": "Transportation Management System",
+        "owner": "Logistica",
+        "purpose": "Orquestra etiqueta, coleta, hub, triagem e last mile."
+      },
+      {
+        "id": "tracking",
+        "name": "Tracking Portal",
+        "owner": "CX",
+        "purpose": "Comunica eventos de rastreio ao cliente final."
+      }
+    ],
+    "actors": [
+      {
+        "id": "buyer",
+        "name": "Cliente final",
+        "responsibility": "Receber pedido e acompanhar notificacoes."
+      },
+      {
+        "id": "seller",
+        "name": "Seller",
+        "responsibility": "Preparar produto, embalar e disponibilizar para coleta."
+      },
+      {
+        "id": "carrier",
+        "name": "Transportadora",
+        "responsibility": "Coletar, transferir, triar e entregar."
+      },
+      {
+        "id": "ops",
+        "name": "Control Tower",
+        "responsibility": "Monitorar excecoes, SLA e escalonamentos."
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule-001",
+        "title": "Pedido elegivel",
+        "description": "Somente pedidos aprovados e sem bloqueio antifraude entram no fluxo logistico."
+      },
+      {
+        "id": "rule-002",
+        "title": "Nota fiscal obrigatoria",
+        "description": "A etiqueta so pode ser emitida depois da nota fiscal autorizada."
+      },
+      {
+        "id": "rule-003",
+        "title": "Coleta com janela",
+        "description": "Coletas devem respeitar a janela acordada com o seller e gerar evento de tracking."
+      },
+      {
+        "id": "rule-004",
+        "title": "Excecao com dono",
+        "description": "Qualquer falha de integracao, atraso ou divergencia deve ter owner e proximo passo definidos."
+      }
+    ],
+    "slas": [
+      {
+        "id": "sla-001",
+        "name": "Emissao de nota fiscal",
+        "target": "Ate 15 minutos apos aprovacao",
+        "owner": "Fiscal"
+      },
+      {
+        "id": "sla-002",
+        "name": "Etiqueta disponivel",
+        "target": "Ate 5 minutos apos NF autorizada",
+        "owner": "Logistica"
+      },
+      {
+        "id": "sla-003",
+        "name": "Seller pronto para coleta",
+        "target": "Mesmo dia util para pedidos aprovados ate 14h",
+        "owner": "Seller Ops"
+      },
+      {
+        "id": "sla-004",
+        "name": "Triagem no hub",
+        "target": "Ate 6 horas apos chegada",
+        "owner": "Transportadora"
+      },
+      {
+        "id": "sla-005",
+        "name": "Last mile",
+        "target": "D+1 em capitais elegiveis",
+        "owner": "Transportadora"
+      }
+    ],
+    "lanes": [
+      {
+        "id": "commerce",
+        "name": "Comercial"
+      },
+      {
+        "id": "fiscal",
+        "name": "Fiscal"
+      },
+      {
+        "id": "seller_ops",
+        "name": "Seller Ops"
+      },
+      {
+        "id": "transport",
+        "name": "Transporte"
+      },
+      {
+        "id": "cx",
+        "name": "CX"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "order_approved",
+        "label": "Pedido aprovado",
+        "lane": "commerce",
+        "type": "start",
+        "system": "oms",
+        "actor": "ops",
+        "description": "Pedido confirmado, pagamento aprovado e liberado para processamento logistico."
+      },
+      {
+        "id": "invoice_issued",
+        "label": "Nota fiscal",
+        "lane": "fiscal",
+        "type": "process",
+        "system": "erp",
+        "actor": "seller",
+        "description": "ERP emite e autoriza a nota fiscal para permitir transporte."
+      },
+      {
+        "id": "label_created",
+        "label": "Etiqueta",
+        "lane": "transport",
+        "type": "process",
+        "system": "tms",
+        "actor": "carrier",
+        "description": "TMS cria etiqueta de envio e codigo de rastreio."
+      },
+      {
+        "id": "seller_prepares",
+        "label": "Seller prepara",
+        "lane": "seller_ops",
+        "type": "process",
+        "system": "wms",
+        "actor": "seller",
+        "description": "Seller separa, embala e confirma prontidao para coleta."
+      },
+      {
+        "id": "pickup",
+        "label": "Coleta",
+        "lane": "transport",
+        "type": "process",
+        "system": "tms",
+        "actor": "carrier",
+        "description": "Transportadora coleta o pacote no seller e registra evento."
+      },
+      {
+        "id": "hub_arrival",
+        "label": "Hub",
+        "lane": "transport",
+        "type": "process",
+        "system": "tms",
+        "actor": "carrier",
+        "description": "Pacote chega ao hub regional para consolidacao."
+      },
+      {
+        "id": "sortation",
+        "label": "Triagem",
+        "lane": "transport",
+        "type": "process",
+        "system": "tms",
+        "actor": "carrier",
+        "description": "Pacote e roteirizado para rota de entrega."
+      },
+      {
+        "id": "last_mile",
+        "label": "Last mile",
+        "lane": "transport",
+        "type": "process",
+        "system": "tracking",
+        "actor": "carrier",
+        "description": "Entrega sai para rota final com atualizacao ao cliente."
+      },
+      {
+        "id": "delivered",
+        "label": "Cliente final",
+        "lane": "cx",
+        "type": "end",
+        "system": "tracking",
+        "actor": "buyer",
+        "description": "Pedido entregue e comunicacao de entrega concluida."
+      }
+    ],
+    "connections": [
+      {
+        "from": "order_approved",
+        "to": "invoice_issued",
+        "label": "libera faturamento"
+      },
+      {
+        "from": "invoice_issued",
+        "to": "label_created",
+        "label": "NF autorizada"
+      },
+      {
+        "from": "label_created",
+        "to": "seller_prepares",
+        "label": "etiqueta disponivel"
+      },
+      {
+        "from": "seller_prepares",
+        "to": "pickup",
+        "label": "pronto para coleta"
+      },
+      {
+        "from": "pickup",
+        "to": "hub_arrival",
+        "label": "transferencia"
+      },
+      {
+        "from": "hub_arrival",
+        "to": "sortation",
+        "label": "recebido no hub"
+      },
+      {
+        "from": "sortation",
+        "to": "last_mile",
+        "label": "rota definida"
+      },
+      {
+        "from": "last_mile",
+        "to": "delivered",
+        "label": "entrega confirmada"
+      }
+    ],
+    "risks": [
+      {
+        "id": "risk-001",
+        "title": "Falha na autorizacao fiscal",
+        "impact": "Atrasa emissao de etiqueta e coleta.",
+        "mitigation": "Monitorar rejeicoes no ERP e acionar fiscal em ate 10 minutos."
+      },
+      {
+        "id": "risk-002",
+        "title": "Seller nao prepara dentro da janela",
+        "impact": "Perda da coleta do dia.",
+        "mitigation": "Criar alerta de prontidao e fila de sellers criticos."
+      },
+      {
+        "id": "risk-003",
+        "title": "Triagem incorreta",
+        "impact": "Roteirizacao errada e atraso no last mile.",
+        "mitigation": "Validar leitura de etiqueta no hub e reconciliar divergencias."
+      },
+      {
+        "id": "risk-004",
+        "title": "Tracking incompleto",
+        "impact": "Aumento de contatos no atendimento.",
+        "mitigation": "Publicar eventos obrigatorios para CX a cada mudanca de status."
+      }
+    ],
+    "improvementQuestions": [
+      "Onde o fluxo gera mais espera entre sistemas?",
+      "Quais eventos deveriam abrir alerta automatico para a Control Tower?",
+      "Quais SLAs precisam de medicao diaria?",
+      "Que dados faltam para prever atraso antes da coleta?",
+      "Quais mensagens ao cliente reduzem contatos no suporte?"
+    ],
+    "tags": []
+  }
+}

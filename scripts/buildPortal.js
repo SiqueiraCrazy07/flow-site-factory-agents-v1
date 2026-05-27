@@ -177,12 +177,14 @@ function buildPortal() {
   copyFile(sourceDemoPath, path.join(publicDemoDir, 'index.html'));
   writeFile(path.join(publicDir, 'index.html'), buildPortalIndexHtml());
   writeFile(path.join(publicKnowledgeBaseDir, 'index.html'), buildKnowledgeBaseHtml());
+  writeFile(path.join(publicDir, '.nojekyll'), '');
   writeFile(path.join(publicAssetsDir, 'README.md'), '# Public Assets\\n\\nPasta reservada para assets estaticos do portal publicavel.\\n');
 
   return {
     publicDir,
     files: [
       path.join(publicDir, 'index.html'),
+      path.join(publicDir, '.nojekyll'),
       path.join(publicConsoleDir, 'index.html'),
       path.join(publicDemoDir, 'index.html'),
       path.join(publicKnowledgeBaseDir, 'index.html'),

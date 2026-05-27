@@ -1,0 +1,41 @@
+{
+  "mode": "dry-run",
+  "target": "static-web-hosting-or-github-pages",
+  "createdAt": "2026-05-27T13:15:06.626Z",
+  "publicDir": "public",
+  "filesToPublish": [
+    {
+      "path": "public\\.nojekyll",
+      "bytes": 0
+    },
+    {
+      "path": "public\\assets\\README.md",
+      "bytes": 80
+    },
+    {
+      "path": "public\\console\\index.html",
+      "bytes": 18882
+    },
+    {
+      "path": "public\\demo\\index.html",
+      "bytes": 48104
+    },
+    {
+      "path": "public\\index.html",
+      "bytes": 7008
+    },
+    {
+      "path": "public\\knowledge-base\\index.html",
+      "bytes": 6290
+    }
+  ],
+  "steps": [
+    "Review generated public/ portal files.",
+    "Run npm.cmd run validate.",
+    "Confirm GitHub repository Settings > Pages > Source is set to GitHub Actions.",
+    "Push to main in a later approved step to trigger .github/workflows/deploy-pages.yml.",
+    "Record the page_url from the Actions run or Settings > Pages."
+  ],
+  "published": false,
+  "note": "No files were uploaded. In V1.4, real publication is expected through GitHub Actions after a manual push and GitHub Pages configuration."
+}

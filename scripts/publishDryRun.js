@@ -56,12 +56,12 @@ const plan = {
   steps: [
     'Review generated public/ portal files.',
     'Run npm.cmd run validate.',
-    'Choose GitHub Pages or another static hosting target.',
-    'Publish manually in a later approved step.',
-    'Record the published URL after manual deployment.'
+    'Confirm GitHub repository Settings > Pages > Source is set to GitHub Actions.',
+    'Push to main in a later approved step to trigger .github/workflows/deploy-pages.yml.',
+    'Record the page_url from the Actions run or Settings > Pages.'
   ],
   published: false,
-  note: 'No files were uploaded. Real publication still requires manual action.'
+  note: 'No files were uploaded. In V1.4, real publication is expected through GitHub Actions after a manual push and GitHub Pages configuration.'
 };
 
 const planPath = path.join(publishedSitesDir, `portal-publish-plan-${Date.now()}.json`);
@@ -73,4 +73,4 @@ console.log('Files that would be published:');
 for (const file of filesToPublish) {
   console.log(`- ${file.path} (${file.bytes} bytes)`);
 }
-console.log('Real publication still depends on manual action.');
+console.log('Real publication in V1.4 is expected through GitHub Actions after a manual push and GitHub Pages configuration.');

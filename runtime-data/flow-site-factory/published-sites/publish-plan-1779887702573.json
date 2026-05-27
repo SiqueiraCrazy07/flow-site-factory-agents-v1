@@ -1,0 +1,13 @@
+{
+  "mode": "dry-run",
+  "createdAt": "2026-05-27T13:15:02.573Z",
+  "sitePath": "C:\\Users\\rafae\\OneDrive\\Área de Trabalho\\Rafael_IA\\flow-site-factory-agents-v1\\projects\\flow-site-factory\\demos\\logistics-demo\\index.html",
+  "steps": [
+    "Review generated standalone HTML.",
+    "Run npm run validate.",
+    "Choose a static hosting target.",
+    "Upload the generated index.html through an approved release process.",
+    "Record publication URL and owner."
+  ],
+  "published": false
+}

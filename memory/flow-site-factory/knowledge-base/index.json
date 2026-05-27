@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updatedAt": "2026-05-27T12:39:59.342Z",
+  "updatedAt": "2026-05-27T13:15:02.567Z",
   "flows": [
     {
       "id": "logistics-control-tower-1779821003757",
@@ -161,6 +161,70 @@
       ],
       "savedAt": "2026-05-27T12:39:59.336Z",
       "path": "memory\\flow-site-factory\\knowledge-base\\flows\\logistics-control-tower-1779885599336.json"
+    },
+    {
+      "id": "logistics-control-tower-1779887007389",
+      "title": "Logistics Control Tower",
+      "subtitle": "Fluxo operacional mockado para pedido, faturamento, coleta e entrega last mile.",
+      "tags": [],
+      "systems": [
+        "oms",
+        "erp",
+        "wms",
+        "tms",
+        "tracking"
+      ],
+      "actors": [
+        "buyer",
+        "seller",
+        "carrier",
+        "ops"
+      ],
+      "nodeLabels": [
+        "Pedido aprovado",
+        "Nota fiscal",
+        "Etiqueta",
+        "Seller prepara",
+        "Coleta",
+        "Hub",
+        "Triagem",
+        "Last mile",
+        "Cliente final"
+      ],
+      "savedAt": "2026-05-27T13:03:27.389Z",
+      "path": "memory\\flow-site-factory\\knowledge-base\\flows\\logistics-control-tower-1779887007389.json"
+    },
+    {
+      "id": "logistics-control-tower-1779887702563",
+      "title": "Logistics Control Tower",
+      "subtitle": "Fluxo operacional mockado para pedido, faturamento, coleta e entrega last mile.",
+      "tags": [],
+      "systems": [
+        "oms",
+        "erp",
+        "wms",
+        "tms",
+        "tracking"
+      ],
+      "actors": [
+        "buyer",
+        "seller",
+        "carrier",
+        "ops"
+      ],
+      "nodeLabels": [
+        "Pedido aprovado",
+        "Nota fiscal",
+        "Etiqueta",
+        "Seller prepara",
+        "Coleta",
+        "Hub",
+        "Triagem",
+        "Last mile",
+        "Cliente final"
+      ],
+      "savedAt": "2026-05-27T13:15:02.563Z",
+      "path": "memory\\flow-site-factory\\knowledge-base\\flows\\logistics-control-tower-1779887702563.json"
     }
   ]
 }

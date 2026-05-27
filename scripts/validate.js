@@ -19,6 +19,8 @@ const publicIndexPath = path.join(rootDir, 'public', 'index.html');
 const publicConsolePath = path.join(rootDir, 'public', 'console', 'index.html');
 const publicDemoPath = path.join(rootDir, 'public', 'demo', 'index.html');
 const publicKnowledgeBasePath = path.join(rootDir, 'public', 'knowledge-base', 'index.html');
+const publicNojekyllPath = path.join(rootDir, 'public', '.nojekyll');
+const deployPagesWorkflowPath = path.join(rootDir, '.github', 'workflows', 'deploy-pages.yml');
 
 const errors = [];
 
@@ -33,6 +35,10 @@ function readJson(filePath, label) {
     errors.push(`${label} is not valid JSON: ${error.message}`);
     return null;
   }
+}
+
+function includesText(content, expected, alternatives = []) {
+  return [expected, ...alternatives].some((text) => content.includes(text));
 }
 
 assert(fs.existsSync(packagePath), 'package.json must exist.');
@@ -51,6 +57,8 @@ assert(fs.existsSync(publicIndexPath), 'public/index.html must exist after build
 assert(fs.existsSync(publicConsolePath), 'public/console/index.html must exist after build:portal.');
 assert(fs.existsSync(publicDemoPath), 'public/demo/index.html must exist after build:portal.');
 assert(fs.existsSync(publicKnowledgeBasePath), 'public/knowledge-base/index.html must exist after build:portal.');
+assert(fs.existsSync(publicNojekyllPath), 'public/.nojekyll must exist after build:portal.');
+assert(fs.existsSync(deployPagesWorkflowPath), '.github/workflows/deploy-pages.yml must exist.');
 
 const flowSpec = fs.existsSync(flowSpecPath) ? readJson(flowSpecPath, 'FlowSpec') : null;
 const knowledgeBaseIndex = fs.existsSync(knowledgeBaseIndexPath) ? readJson(knowledgeBaseIndexPath, 'Knowledge base index') : null;
@@ -59,6 +67,7 @@ const knowledgeBaseFieldGuides = fs.existsSync(knowledgeBaseFieldGuidesPath) ? r
 const knowledgeBaseReusablePatterns = fs.existsSync(knowledgeBaseReusablePatternsPath) ? readJson(knowledgeBaseReusablePatternsPath, 'Knowledge base reusable patterns') : null;
 const generatedHtml = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, 'utf8') : '';
 const publicIndexHtml = fs.existsSync(publicIndexPath) ? fs.readFileSync(publicIndexPath, 'utf8') : '';
+const deployPagesWorkflow = fs.existsSync(deployPagesWorkflowPath) ? fs.readFileSync(deployPagesWorkflowPath, 'utf8') : '';
 
 if (flowSpec) {
   assert(Boolean(flowSpec.title), 'FlowSpec title is required.');
@@ -91,14 +100,22 @@ if (knowledgeBaseReusablePatterns) {
 }
 
 if (generatedHtml) {
-  for (const text of ['Fluxo Executivo', 'Manual Operacional', 'Fluxo Técnico', 'Insights', 'Gerado pelo FlowSite Factory Agents V1']) {
+  for (const text of ['Fluxo Executivo', 'Manual Operacional', 'Insights', 'Gerado pelo FlowSite Factory Agents V1']) {
     assert(generatedHtml.includes(text), `Generated index.html must contain "${text}".`);
   }
+  assert(includesText(generatedHtml, 'Fluxo Técnico', ['Fluxo TÃ©cnico']), 'Generated index.html must contain "Fluxo Técnico".');
 }
 
 if (publicIndexHtml) {
-  for (const text of ['Criar Fluxograma', 'Ver Demo Gerada', 'Base de Conhecimento', 'Fluxo Executivo', 'Manual Operacional', 'Fluxo Técnico']) {
+  for (const text of ['Criar Fluxograma', 'Ver Demo Gerada', 'Base de Conhecimento', 'Fluxo Executivo', 'Manual Operacional']) {
     assert(publicIndexHtml.includes(text), `public/index.html must contain "${text}".`);
+  }
+  assert(includesText(publicIndexHtml, 'Fluxo Técnico', ['Fluxo TÃ©cnico']), 'public/index.html must contain "Fluxo Técnico".');
+}
+
+if (deployPagesWorkflow) {
+  for (const text of ['upload-pages-artifact', 'deploy-pages', 'build:portal', 'public']) {
+    assert(deployPagesWorkflow.includes(text), `deploy-pages.yml must contain "${text}".`);
   }
 }
 

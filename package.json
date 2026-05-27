@@ -1,6 +1,6 @@
 {
   "name": "flow-site-factory-agents-v1",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Standalone FlowSite Factory Agents V1 for generating operational flow sites from declarative FlowSpec JSON.",
   "main": "runtime/flow-site-factory/flowSiteRuntime.js",
   "scripts": {

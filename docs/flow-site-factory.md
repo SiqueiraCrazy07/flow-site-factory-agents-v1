@@ -1,8 +1,8 @@
 # FlowSite Factory
 
-FlowSite Factory Agents V1.3 e um modulo standalone para converter um FlowSpec JSON em uma pagina HTML de apresentacao operacional e em um portal web estatico publicavel.
+FlowSite Factory Agents V1.4 e um modulo standalone para converter um FlowSpec JSON em uma pagina HTML de apresentacao operacional e em um portal web estatico publicavel.
 
-A demo gerada usa o Standard UX Envios Layout Template, com tema claro/escuro e secoes visuais para fluxo, manual, arquitetura tecnica e insights. A V1.3 adiciona o Web Portal em `public/`, reunindo Factory Console, demo gerada e Knowledge Base.
+A demo gerada usa o Standard UX Envios Layout Template, com tema claro/escuro e secoes visuais para fluxo, manual, arquitetura tecnica e insights. A V1.3 adicionou o Web Portal em `public/`, reunindo Factory Console, demo gerada e Knowledge Base. A V1.4 adiciona o workflow de GitHub Pages para publicar `public/` em etapa posterior.
 
 ## FlowSpec
 
@@ -70,7 +70,21 @@ O portal e estatico, responsivo, coerente com o layout UX Envios e pronto para u
 
 `npm run publish:dry-run` nao publica nada. Ele valida a existencia dos arquivos em `public/`, lista os arquivos que seriam publicados e grava um plano em `runtime-data/flow-site-factory/published-sites/`.
 
-A publicacao real no GitHub Pages sera feita em etapa posterior, manual e aprovada.
+Na V1.4, a publicacao real esperada sera via GitHub Actions.
+
+## GitHub Pages Workflow
+
+O arquivo `.github/workflows/deploy-pages.yml` roda em push na branch `main` e tambem por execucao manual (`workflow_dispatch`). Ele usa Node.js LTS, instala dependencias com `npm ci` quando houver `package-lock.json` ou `npm install` quando nao houver, executa:
+
+```bash
+npm run build:demo
+npm run build:portal
+npm run validate
+```
+
+Depois publica a pasta `public/` usando `actions/configure-pages`, `actions/upload-pages-artifact` e `actions/deploy-pages`.
+
+Para usar no GitHub, configure `Settings > Pages > Source: GitHub Actions`. Depois do push na `main`, o link final aparece na aba Actions ou em `Settings > Pages`.
 
 ## Knowledge Base
 
@@ -82,9 +96,9 @@ A base fica em `memory/flow-site-factory/knowledge-base/`:
 - `field-guides.json`: guias de preenchimento por campo;
 - `reusable-patterns.json`: padroes de sistemas, riscos, SLAs e perguntas.
 
-## Limitacoes da V1.3
+## Limitacoes da V1.4
 
 - A Console nao escreve arquivos diretamente no repositorio.
 - Sugestoes sao deterministicas e dependem da base local.
 - O portal e estatico.
-- A publicacao real ainda nao foi implementada.
+- A publicacao real depende de push manual e configuracao do GitHub Pages.

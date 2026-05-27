@@ -2,7 +2,7 @@
 
 Projeto standalone para fabricar sites de fluxo operacional a partir de FlowSpecs.
 
-A V1.3 inclui Factory Console, Knowledge Base, site gerado no Standard UX Envios Layout Template e Web Portal estatico publicavel.
+A V1.4 inclui Factory Console, Knowledge Base, site gerado no Standard UX Envios Layout Template, Web Portal estatico em `public/` e workflow de GitHub Pages para publicacao posterior.
 
 ## Estrutura
 
@@ -74,3 +74,9 @@ npm run publish:dry-run
 ```
 
 O dry-run nao publica nada. Ele valida `public/`, lista os arquivos que seriam publicados e grava um plano em `runtime-data/flow-site-factory/published-sites/`. A publicacao real no GitHub Pages fica para etapa posterior.
+
+## GitHub Pages
+
+O workflow `.github/workflows/deploy-pages.yml` publica a pasta `public/` quando houver push na branch `main` ou execucao manual pela aba Actions.
+
+Antes de usar, configure no GitHub: `Settings > Pages > Source: GitHub Actions`. Depois do push, o workflow roda `build:demo`, `build:portal` e `validate`; o link final aparece na aba Actions ou em `Settings > Pages`.

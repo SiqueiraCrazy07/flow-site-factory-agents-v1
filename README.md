@@ -1,4 +1,4 @@
-# FlowSite Factory Agents V1.3
+# FlowSite Factory Agents V1.4
 
 Modulo standalone para gerar sites de fluxo operacional a partir de um FlowSpec JSON declarativo.
 
@@ -14,7 +14,7 @@ Transformar um FlowSpec em uma pagina HTML pronta para apresentacao, contendo:
 - regras, SLAs e riscos;
 - insights pos-build.
 
-A V1.1 inclui Factory Console e Knowledge Base. A V1.2 define o Standard UX Envios Layout Template como modelo oficial do site gerado. A V1.3 adiciona um Web Portal estatico em `public/`, pronto para publicacao futura.
+A V1.1 inclui Factory Console e Knowledge Base. A V1.2 define o Standard UX Envios Layout Template como modelo oficial do site gerado. A V1.3 adiciona um Web Portal estatico em `public/`. A V1.4 prepara o deploy real via GitHub Actions e GitHub Pages, sem publicar automaticamente nesta etapa.
 
 ## Como Rodar
 
@@ -84,7 +84,13 @@ Insights e uma aba complementar pos-entrega.
 
 `npm run build:portal` gera a pasta `public/` sem apagar arquivos fora dela. `npm run publish:dry-run` valida os arquivos publicaveis e cria um plano em `runtime-data/flow-site-factory/published-sites/`, sem fazer upload.
 
-A publicacao real no GitHub Pages sera feita em etapa posterior, manual e aprovada.
+## Deploy via GitHub Pages
+
+O workflow `.github/workflows/deploy-pages.yml` publica a pasta `public/` usando GitHub Actions oficiais. Ele roda em push para `main` e tambem pode ser executado manualmente por `workflow_dispatch`.
+
+No GitHub, configure `Settings > Pages > Source: GitHub Actions`. Depois de um push na `main`, o workflow instala dependencias, roda `npm run build:demo`, `npm run build:portal`, `npm run validate` e publica `public/`.
+
+O link final aparece na aba Actions, no output `page_url`, ou em `Settings > Pages`.
 
 ## Knowledge Base
 
@@ -92,6 +98,6 @@ Depois que o runtime valida um FlowSpec, ele salva uma copia em `memory/flow-sit
 
 A similaridade e deterministica, baseada em tags, sistemas, atores, palavras do titulo e etapas parecidas. Nao ha chamada a IA externa.
 
-## Limitacoes da V1.3
+## Limitacoes da V1.4
 
-A Console e standalone e nao grava diretamente no repositorio. O portal e estatico e publicavel, mas a publicacao real ainda nao foi implementada. O dry-run apenas informa quais arquivos seriam publicados.
+A Console e standalone e nao grava diretamente no repositorio. O portal e estatico. A publicacao real depende de push manual, configuracao de GitHub Pages e execucao do workflow no GitHub.
