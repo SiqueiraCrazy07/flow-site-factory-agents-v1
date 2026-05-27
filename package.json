@@ -1,6 +1,6 @@
 {
   "name": "flow-site-factory-agents-v1",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Standalone FlowSite Factory Agents V1 for generating operational flow sites from declarative FlowSpec JSON.",
   "main": "runtime/flow-site-factory/flowSiteRuntime.js",
   "scripts": {
@@ -10,7 +10,9 @@
     "test": "node scripts/validate.js",
     "console": "node scripts/showConsolePath.js",
     "kb:init": "node scripts/initKnowledgeBase.js",
-    "kb:list": "node scripts/listKnowledgeBase.js"
+    "kb:list": "node scripts/listKnowledgeBase.js",
+    "build:portal": "node scripts/buildPortal.js",
+    "publish:dry-run": "node scripts/publishDryRun.js"
   },
   "keywords": [
     "flowspec",

@@ -1,0 +1,37 @@
+{
+  "mode": "dry-run",
+  "target": "static-web-hosting-or-github-pages",
+  "createdAt": "2026-05-27T12:37:40.325Z",
+  "publicDir": "public",
+  "filesToPublish": [
+    {
+      "path": "public\\assets\\README.md",
+      "bytes": 80
+    },
+    {
+      "path": "public\\console\\index.html",
+      "bytes": 18882
+    },
+    {
+      "path": "public\\demo\\index.html",
+      "bytes": 48104
+    },
+    {
+      "path": "public\\index.html",
+      "bytes": 7008
+    },
+    {
+      "path": "public\\knowledge-base\\index.html",
+      "bytes": 4148
+    }
+  ],
+  "steps": [
+    "Review generated public/ portal files.",
+    "Run npm.cmd run validate.",
+    "Choose GitHub Pages or another static hosting target.",
+    "Publish manually in a later approved step.",
+    "Record the published URL after manual deployment."
+  ],
+  "published": false,
+  "note": "No files were uploaded. Real publication still requires manual action."
+}

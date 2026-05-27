@@ -1,10 +1,8 @@
 # FlowSite Factory
 
-FlowSite Factory Agents V1.2 e um modulo standalone para converter um FlowSpec JSON em uma pagina HTML de apresentacao operacional. A demo gerada usa o Standard UX Envios Layout Template, com tema claro/escuro e secoes visuais para fluxo, manual, arquitetura tecnica e insights.
+FlowSite Factory Agents V1.3 e um modulo standalone para converter um FlowSpec JSON em uma pagina HTML de apresentacao operacional e em um portal web estatico publicavel.
 
-A V1.1 adicionou a Factory Console e a Knowledge Base. A Console ajuda uma pessoa a montar um FlowSpec no navegador. A Knowledge Base salva fluxos validados para reutilizacao futura.
-
-A V1.2 padroniza o modelo visual oficial inspirado no layout UX Envios. Todo FlowSpec valido gera 3 paginas principais: Fluxo Executivo, Manual Operacional e Fluxo Técnico. Insights permanece como aba complementar.
+A demo gerada usa o Standard UX Envios Layout Template, com tema claro/escuro e secoes visuais para fluxo, manual, arquitetura tecnica e insights. A V1.3 adiciona o Web Portal em `public/`, reunindo Factory Console, demo gerada e Knowledge Base.
 
 ## FlowSpec
 
@@ -31,21 +29,19 @@ O FlowSpec da demo fica em `projects/flow-site-factory/demos/logistics-demo/flow
 
 ```bash
 npm run build:demo
+npm run build:portal
 npm run validate
 npm test
 npm run kb:init
 npm run kb:list
+npm run publish:dry-run
 ```
 
-Para localizar a Factory Console:
+## Factory Console, Site Gerado e Web Portal
 
-```bash
-npm run console
-```
-
-## Validacao
-
-O script `scripts/validate.js` valida a existencia dos arquivos principais, o JSON do FlowSpec, campos obrigatorios, conexoes e a presenca do HTML depois do build.
+- Factory Console: `projects/flow-site-factory/console/index.html`, usada para criar e baixar/copiar FlowSpecs.
+- Generated Flow Site: `projects/flow-site-factory/demos/logistics-demo/index.html`, site executivo gerado a partir de FlowSpec validado.
+- Web Portal: `public/index.html`, camada estatica publicavel que agrega Console, Demo, Knowledge Base e documentacao rapida.
 
 ## Standard UX Envios Layout Template
 
@@ -56,18 +52,25 @@ O `siteBuilderAgent` mantem o FlowSpec como fonte declarativa dos dados e render
 - aba Insights como complemento;
 - Fluxo Executivo com raias, cards numerados, sistemas, atores e camada transversal de monitoramento/SLA quando houver dados;
 - Manual Operacional com regras, SLAs, riscos, boas praticas derivadas, responsabilidades derivadas dos atores e sistemas envolvidos;
-- Fluxo Técnico com canvas visual, nos clicaveis, conexoes rotuladas e painel lateral de detalhes;
-- footer indicando geracao pelo FlowSite Factory Agents V1.
+- Fluxo Técnico com canvas visual, nos clicaveis, conexoes rotuladas e painel lateral de detalhes.
 
-## Factory Console
+## Web Portal
 
-A Factory Console fica em `projects/flow-site-factory/console/index.html` e e um HTML standalone com Tailwind CDN, React CDN e Babel CDN.
+`npm run build:portal` cria:
 
-Ela e a ferramenta de criacao. A pessoa preenche nome do projeto, subtitulo, objetivo, publico, sistemas, atores, etapas, conexoes, regras, SLAs, riscos, perguntas de melhoria e tags. A pagina mostra um checklist, sugestoes baseadas em exemplos locais, previa do FlowSpec, botao para copiar JSON e botao para baixar JSON.
+- `public/index.html`;
+- `public/console/index.html`;
+- `public/demo/index.html`;
+- `public/knowledge-base/index.html`;
+- `public/assets/README.md`.
 
-A Console tambem explica que os dados preenchidos alimentam automaticamente as 3 paginas principais do site padrao: Fluxo Executivo, Manual Operacional e Fluxo Técnico.
+O portal e estatico, responsivo, coerente com o layout UX Envios e pronto para uma publicacao futura em GitHub Pages.
 
-Como a Console e standalone, ela nao grava diretamente no repositorio. Para persistir um fluxo, copie ou baixe o FlowSpec e use o runtime/agentes com esse JSON na pasta correta.
+## Publicacao Dry-Run
+
+`npm run publish:dry-run` nao publica nada. Ele valida a existencia dos arquivos em `public/`, lista os arquivos que seriam publicados e grava um plano em `runtime-data/flow-site-factory/published-sites/`.
+
+A publicacao real no GitHub Pages sera feita em etapa posterior, manual e aprovada.
 
 ## Knowledge Base
 
@@ -79,19 +82,9 @@ A base fica em `memory/flow-site-factory/knowledge-base/`:
 - `field-guides.json`: guias de preenchimento por campo;
 - `reusable-patterns.json`: padroes de sistemas, riscos, SLAs e perguntas.
 
-O `knowledgeBaseAgent` oferece inicializacao, listagem, salvamento, busca de similares e sugestoes deterministicas. A similaridade usa tags, sistemas, atores, palavras do titulo e etapas parecidas. Nao ha IA externa nesta versao.
-
-## Factory Console x Generated Flow Site
-
-Factory Console e a interface para criar o FlowSpec. Generated Flow Site e o site executivo final gerado a partir de um FlowSpec validado.
-
-## Limitacoes da V1.2
+## Limitacoes da V1.3
 
 - A Console nao escreve arquivos diretamente no repositorio.
 - Sugestoes sao deterministicas e dependem da base local.
-- A publicacao continua sendo dry-run.
-- O FlowSpec precisa passar pela validacao antes de virar site e antes de ser salvo pela rotina principal.
-
-## Publicacao
-
-Nao ha publicacao real nesta versao. O modo seguro cria um plano de publicacao em `runtime-data/flow-site-factory/published-sites/`. Para publicar futuramente, recomenda-se adicionar configuracao explicita de destino, revisao humana, auditoria do artefato e confirmacao antes de qualquer deploy.
+- O portal e estatico.
+- A publicacao real ainda nao foi implementada.

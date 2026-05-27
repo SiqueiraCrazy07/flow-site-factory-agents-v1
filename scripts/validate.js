@@ -15,6 +15,10 @@ const knowledgeBaseIndexPath = path.join(knowledgeBaseDir, 'index.json');
 const knowledgeBaseTemplatesPath = path.join(knowledgeBaseDir, 'templates.json');
 const knowledgeBaseFieldGuidesPath = path.join(knowledgeBaseDir, 'field-guides.json');
 const knowledgeBaseReusablePatternsPath = path.join(knowledgeBaseDir, 'reusable-patterns.json');
+const publicIndexPath = path.join(rootDir, 'public', 'index.html');
+const publicConsolePath = path.join(rootDir, 'public', 'console', 'index.html');
+const publicDemoPath = path.join(rootDir, 'public', 'demo', 'index.html');
+const publicKnowledgeBasePath = path.join(rootDir, 'public', 'knowledge-base', 'index.html');
 
 const errors = [];
 
@@ -43,6 +47,10 @@ assert(fs.existsSync(knowledgeBaseIndexPath), 'knowledge-base/index.json must ex
 assert(fs.existsSync(knowledgeBaseTemplatesPath), 'knowledge-base/templates.json must exist.');
 assert(fs.existsSync(knowledgeBaseFieldGuidesPath), 'knowledge-base/field-guides.json must exist.');
 assert(fs.existsSync(knowledgeBaseReusablePatternsPath), 'knowledge-base/reusable-patterns.json must exist.');
+assert(fs.existsSync(publicIndexPath), 'public/index.html must exist after build:portal.');
+assert(fs.existsSync(publicConsolePath), 'public/console/index.html must exist after build:portal.');
+assert(fs.existsSync(publicDemoPath), 'public/demo/index.html must exist after build:portal.');
+assert(fs.existsSync(publicKnowledgeBasePath), 'public/knowledge-base/index.html must exist after build:portal.');
 
 const flowSpec = fs.existsSync(flowSpecPath) ? readJson(flowSpecPath, 'FlowSpec') : null;
 const knowledgeBaseIndex = fs.existsSync(knowledgeBaseIndexPath) ? readJson(knowledgeBaseIndexPath, 'Knowledge base index') : null;
@@ -50,6 +58,7 @@ const knowledgeBaseTemplates = fs.existsSync(knowledgeBaseTemplatesPath) ? readJ
 const knowledgeBaseFieldGuides = fs.existsSync(knowledgeBaseFieldGuidesPath) ? readJson(knowledgeBaseFieldGuidesPath, 'Knowledge base field guides') : null;
 const knowledgeBaseReusablePatterns = fs.existsSync(knowledgeBaseReusablePatternsPath) ? readJson(knowledgeBaseReusablePatternsPath, 'Knowledge base reusable patterns') : null;
 const generatedHtml = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, 'utf8') : '';
+const publicIndexHtml = fs.existsSync(publicIndexPath) ? fs.readFileSync(publicIndexPath, 'utf8') : '';
 
 if (flowSpec) {
   assert(Boolean(flowSpec.title), 'FlowSpec title is required.');
@@ -84,6 +93,12 @@ if (knowledgeBaseReusablePatterns) {
 if (generatedHtml) {
   for (const text of ['Fluxo Executivo', 'Manual Operacional', 'Fluxo Técnico', 'Insights', 'Gerado pelo FlowSite Factory Agents V1']) {
     assert(generatedHtml.includes(text), `Generated index.html must contain "${text}".`);
+  }
+}
+
+if (publicIndexHtml) {
+  for (const text of ['Criar Fluxograma', 'Ver Demo Gerada', 'Base de Conhecimento', 'Fluxo Executivo', 'Manual Operacional', 'Fluxo Técnico']) {
+    assert(publicIndexHtml.includes(text), `public/index.html must contain "${text}".`);
   }
 }
 

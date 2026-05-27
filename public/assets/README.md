@@ -1,0 +1,1 @@
+# Public Assets\n\nPasta reservada para assets estaticos do portal publicavel.\n
