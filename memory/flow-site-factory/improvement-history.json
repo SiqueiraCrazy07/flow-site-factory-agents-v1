@@ -343,5 +343,120 @@
       "Definir owners para alertas automaticos em eventos de atraso.",
       "Evoluir o publisher dry-run para um processo aprovado de publicacao controlada."
     ]
+  },
+  {
+    "generatedAt": "2026-05-29T01:14:22.262Z",
+    "title": "Logistics Control Tower",
+    "insights": [
+      {
+        "title": "Ponto de maior concentracao operacional",
+        "detail": "Transporte concentra 5 etapa(s), exigindo monitoramento mais proximo."
+      },
+      {
+        "title": "Qualidade estrutural do FlowSpec",
+        "detail": "O FlowSpec passou pelas validacoes estruturais obrigatorias."
+      },
+      {
+        "title": "Perguntas de melhoria",
+        "detail": "5 pergunta(s) foram preservadas para orientar a proxima iteracao operacional."
+      }
+    ],
+    "recommendedNextActions": [
+      "Adicionar metricas reais por etapa quando houver integracao com dados operacionais.",
+      "Definir owners para alertas automaticos em eventos de atraso.",
+      "Evoluir o publisher dry-run para um processo aprovado de publicacao controlada."
+    ]
+  },
+  {
+    "generatedAt": "2026-05-29T01:30:46.284Z",
+    "title": "Logistics Control Tower",
+    "insights": [
+      {
+        "title": "Ponto de maior concentracao operacional",
+        "detail": "Transporte concentra 5 etapa(s), exigindo monitoramento mais proximo."
+      },
+      {
+        "title": "Qualidade estrutural do FlowSpec",
+        "detail": "O FlowSpec passou pelas validacoes estruturais obrigatorias."
+      },
+      {
+        "title": "Perguntas de melhoria",
+        "detail": "5 pergunta(s) foram preservadas para orientar a proxima iteracao operacional."
+      }
+    ],
+    "recommendedNextActions": [
+      "Adicionar metricas reais por etapa quando houver integracao com dados operacionais.",
+      "Definir owners para alertas automaticos em eventos de atraso.",
+      "Evoluir o publisher dry-run para um processo aprovado de publicacao controlada."
+    ]
+  },
+  {
+    "generatedAt": "2026-05-29T01:39:00.752Z",
+    "title": "Logistics Control Tower",
+    "insights": [
+      {
+        "title": "Ponto de maior concentracao operacional",
+        "detail": "Transporte concentra 5 etapa(s), exigindo monitoramento mais proximo."
+      },
+      {
+        "title": "Qualidade estrutural do FlowSpec",
+        "detail": "O FlowSpec passou pelas validacoes estruturais obrigatorias."
+      },
+      {
+        "title": "Perguntas de melhoria",
+        "detail": "5 pergunta(s) foram preservadas para orientar a proxima iteracao operacional."
+      }
+    ],
+    "recommendedNextActions": [
+      "Adicionar metricas reais por etapa quando houver integracao com dados operacionais.",
+      "Definir owners para alertas automaticos em eventos de atraso.",
+      "Evoluir o publisher dry-run para um processo aprovado de publicacao controlada."
+    ]
+  },
+  {
+    "generatedAt": "2026-05-29T01:39:52.102Z",
+    "title": "Logistics Control Tower",
+    "insights": [
+      {
+        "title": "Ponto de maior concentracao operacional",
+        "detail": "Transporte concentra 5 etapa(s), exigindo monitoramento mais proximo."
+      },
+      {
+        "title": "Qualidade estrutural do FlowSpec",
+        "detail": "O FlowSpec passou pelas validacoes estruturais obrigatorias."
+      },
+      {
+        "title": "Perguntas de melhoria",
+        "detail": "5 pergunta(s) foram preservadas para orientar a proxima iteracao operacional."
+      }
+    ],
+    "recommendedNextActions": [
+      "Adicionar metricas reais por etapa quando houver integracao com dados operacionais.",
+      "Definir owners para alertas automaticos em eventos de atraso.",
+      "Evoluir o publisher dry-run para um processo aprovado de publicacao controlada."
+    ]
+  },
+  {
+    "generatedAt": "2026-05-29T01:40:51.503Z",
+    "title": "Logistics Control Tower",
+    "insights": [
+      {
+        "title": "Ponto de maior concentracao operacional",
+        "detail": "Transporte concentra 5 etapa(s), exigindo monitoramento mais proximo."
+      },
+      {
+        "title": "Qualidade estrutural do FlowSpec",
+        "detail": "O FlowSpec passou pelas validacoes estruturais obrigatorias."
+      },
+      {
+        "title": "Perguntas de melhoria",
+        "detail": "5 pergunta(s) foram preservadas para orientar a proxima iteracao operacional."
+      }
+    ],
+    "recommendedNextActions": [
+      "Adicionar metricas reais por etapa quando houver integracao com dados operacionais.",
+      "Definir owners para alertas automaticos em eventos de atraso.",
+      "Evoluir o publisher dry-run para um processo aprovado de publicacao controlada."
+    ]
   }
 ]

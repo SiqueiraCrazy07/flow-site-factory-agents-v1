@@ -2,7 +2,7 @@
 
 Projeto standalone para fabricar sites de fluxo operacional a partir de FlowSpecs.
 
-A V1.5 inclui Factory Console, Knowledge Base, site gerado no Standard UX Envios Layout Template, Web Portal estatico em `public/`, workflow de GitHub Pages e Autonomous GitHub Publisher Agent.
+A V1.6 inclui Factory Console, Knowledge Base, site gerado no Standard UX Envios Layout Template, Web Portal estatico em `public/`, workflow de GitHub Pages, Autonomous GitHub Publisher Agent e GitHub Setup Wizard.
 
 ## Estrutura
 
@@ -83,7 +83,15 @@ Antes de usar, configure no GitHub: `Settings > Pages > Source: GitHub Actions`.
 
 ## Autonomous GitHub Publisher
 
-Configure `.env` local a partir de `.env.example` com `GITHUB_TOKEN`, `GITHUB_OWNER`, `GITHUB_REPO`, `GITHUB_VISIBILITY` e `GITHUB_DEFAULT_BRANCH`.
+O modo mais simples e rodar o wizard:
+
+```bash
+npm.cmd run setup:github
+```
+
+Ele cria/atualiza o `.env` local ignorado pelo Git, orienta a criacao do token no GitHub e roda um dry-run automaticamente. Cole o token apenas no terminal local, nunca no chat.
+
+Tambem e possivel configurar `.env` manualmente a partir de `.env.example` com `GITHUB_TOKEN`, `GITHUB_OWNER`, `GITHUB_REPO`, `GITHUB_VISIBILITY` e `GITHUB_DEFAULT_BRANCH`.
 
 ```bash
 npm run publish:auto:dry-run

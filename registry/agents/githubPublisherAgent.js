@@ -17,8 +17,7 @@ function writeJson(filePath, data) {
 function parseEnvFile(filePath) {
   if (!fs.existsSync(filePath)) return {};
   const values = {};
-  const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
-  for (const line of lines) {
+  for (const line of fs.readFileSync(filePath, 'utf8').split(/\r?\n/)) {
     const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith('#')) continue;
     const equalsIndex = trimmed.indexOf('=');
@@ -54,6 +53,13 @@ function maskSecret(value) {
   return `${text.slice(0, 4)}...${text.slice(-4)}`;
 }
 
+function sanitizeMessage(message, token) {
+  if (!message) return '';
+  let sanitized = String(message);
+  if (token) sanitized = sanitized.split(token).join(maskSecret(token));
+  return sanitized;
+}
+
 function validatePublisherConfig(config) {
   const errors = [];
   const warnings = [];
@@ -85,66 +91,106 @@ async function githubRequest(config, method, endpoint, body) {
       Accept: 'application/vnd.github+json',
       Authorization: `Bearer ${config.token}`,
       'Content-Type': 'application/json',
-      'User-Agent': 'flow-site-factory-agents'
+      'User-Agent': 'flow-site-factory-agents',
+      'X-GitHub-Api-Version': '2022-11-28'
     },
     body: body ? JSON.stringify(body) : undefined
   });
 
   const text = await response.text();
-  const data = text ? JSON.parse(text) : null;
-  if (!response.ok) {
-    const message = data && data.message ? data.message : response.statusText;
-    const error = new Error(`GitHub API ${method} ${endpoint} failed: ${response.status} ${message}`);
-    error.status = response.status;
-    error.data = data;
-    throw error;
+  let data = null;
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch (error) {
+      data = { message: text };
+    }
   }
-  return data;
+
+  if (response.ok) return data;
+
+  const message = data && data.message ? data.message : response.statusText;
+  const error = new Error(`GitHub API ${method} ${endpoint} failed: ${response.status} ${message}`);
+  error.status = response.status;
+  error.data = data;
+  if (response.status === 401 || response.status === 403) {
+    error.message = `GitHub token invalid or missing permission for ${method} ${endpoint}: ${response.status} ${message}`;
+  }
+  throw error;
+}
+
+async function validateToken(config) {
+  const user = await githubRequest(config, 'GET', '/user');
+  return {
+    ok: true,
+    login: user && user.login ? user.login : null
+  };
 }
 
 async function getRepository(config) {
   try {
-    return await githubRequest(config, 'GET', `/repos/${config.owner}/${config.repo}`);
+    const repository = await githubRequest(config, 'GET', `/repos/${config.owner}/${config.repo}`);
+    return {
+      exists: true,
+      repository
+    };
   } catch (error) {
-    if (error.status === 404) return null;
+    if (error.status === 404) {
+      return {
+        exists: false,
+        repository: null
+      };
+    }
+    if (error.status === 401 || error.status === 403) {
+      throw new Error('GitHub token invalid or without permission to read repository.');
+    }
     throw error;
   }
 }
 
 async function createRepository(config) {
-  const body = {
+  return githubRequest(config, 'POST', '/user/repos', {
     name: config.repo,
     private: config.visibility === 'private',
+    description: 'FlowSite Factory Agents - generated operational flow portal',
     auto_init: false
-  };
-  return githubRequest(config, 'POST', '/user/repos', body);
+  });
 }
 
 async function ensureRepository(config, options = {}) {
   const dryRun = options.dryRun !== false || !options.execute;
   if (dryRun) {
     return {
-      exists: null,
-      created: false,
+      repoExistsBefore: null,
+      repoCreated: false,
+      repoExistsAfter: null,
       skipped: true,
-      message: 'Dry-run: repository lookup/create skipped.'
+      message: 'Dry-run: would verify repository, create it if missing, then verify again.'
     };
   }
 
-  const repository = await getRepository(config);
-  if (repository) {
+  const before = await getRepository(config);
+  if (before.exists) {
     return {
-      exists: true,
-      created: false,
-      repository
+      repoExistsBefore: true,
+      repoCreated: false,
+      repoExistsAfter: true,
+      repository: before.repository
     };
   }
 
-  const createdRepository = await createRepository(config);
+  await createRepository(config);
+  const after = await getRepository(config);
+
+  if (!after.exists) {
+    throw new Error('Repository not found after createRepository; aborting before remote configuration and push.');
+  }
+
   return {
-    exists: false,
-    created: true,
-    repository: createdRepository
+    repoExistsBefore: false,
+    repoCreated: true,
+    repoExistsAfter: true,
+    repository: after.repository
   };
 }
 
@@ -155,15 +201,18 @@ function runGit(args, options = {}) {
     shell: false
   });
 
+  const stdout = sanitizeMessage(result.stdout || '', options.token);
+  const stderr = sanitizeMessage(result.stderr || '', options.token);
+
   if (result.status !== 0 && !options.allowFailure) {
-    const message = result.stderr || result.stdout || `git ${args.join(' ')} failed.`;
+    const message = stderr || stdout || `git ${args[0]} failed.`;
     throw new Error(message.trim());
   }
 
   return {
     ok: result.status === 0,
-    stdout: (result.stdout || '').trim(),
-    stderr: (result.stderr || '').trim(),
+    stdout: stdout.trim(),
+    stderr: stderr.trim(),
     status: result.status
   };
 }
@@ -204,14 +253,19 @@ function setGitRemote(config, options = {}) {
     return {
       remoteUrl,
       currentRemote,
+      remoteConfigured: false,
       changed: false,
       skipped: true,
-      message: currentRemote ? 'Dry-run: would update origin if needed.' : 'Dry-run: would add origin.'
+      warning: currentRemote && currentRemote !== remoteUrl ? `Dry-run: origin points to ${currentRemote}; would update to ${remoteUrl}.` : null
     };
   }
 
+  if (!options.repoExistsAfter) {
+    throw new Error('Repository not found; refusing to configure remote origin.');
+  }
+
   if (currentRemote) {
-    runGit(['remote', 'set-url', 'origin', remoteUrl]);
+    if (currentRemote !== remoteUrl) runGit(['remote', 'set-url', 'origin', remoteUrl]);
   } else {
     runGit(['remote', 'add', 'origin', remoteUrl]);
   }
@@ -219,6 +273,7 @@ function setGitRemote(config, options = {}) {
   return {
     remoteUrl,
     previousRemote: currentRemote,
+    remoteConfigured: true,
     changed: currentRemote !== remoteUrl
   };
 }
@@ -256,30 +311,55 @@ function pushMainBranch(options = {}) {
   if (dryRun) {
     return {
       branch,
-      pushed: false,
+      pushAttempted: false,
+      pushSucceeded: false,
       skipped: true,
       message: `Dry-run: would push ${branch} to origin.`
     };
   }
 
-  runGit(['push', '-u', 'origin', branch]);
-  return {
-    branch,
-    pushed: true
-  };
+  if (!options.repoExistsAfter) {
+    throw new Error('Repository not found; refusing to push.');
+  }
+
+  const header = `http.https://github.com/.extraheader=AUTHORIZATION: bearer ${options.token}`;
+  const withHeader = runGit(['-c', header, 'push', '-u', 'origin', branch], {
+    allowFailure: true,
+    token: options.token
+  });
+
+  if (withHeader.ok) {
+    return {
+      branch,
+      pushAttempted: true,
+      pushSucceeded: true,
+      message: 'git push executed with masked token header'
+    };
+  }
+
+  const normalPush = runGit(['push', '-u', 'origin', branch], {
+    allowFailure: true
+  });
+
+  if (normalPush.ok) {
+    return {
+      branch,
+      pushAttempted: true,
+      pushSucceeded: true,
+      message: 'git push executed through existing Git credentials'
+    };
+  }
+
+  throw new Error([
+    'Git push failed after repository verification.',
+    'Authenticate with Git Credential Manager/browser if prompted, then retry publish:auto:execute.',
+    withHeader.stderr || normalPush.stderr || 'No git error output available.'
+  ].join(' '));
 }
 
 function createPublishPlan(config, options = {}) {
   const createdAt = new Date().toISOString();
   const mode = options.execute ? 'execute' : 'dry-run';
-  const safeConfig = {
-    owner: config.owner,
-    repo: config.repo,
-    visibility: config.visibility,
-    defaultBranch: config.defaultBranch,
-    tokenConfigured: Boolean(config.token)
-  };
-
   const plan = {
     mode,
     repo: config.repo,
@@ -287,14 +367,22 @@ function createPublishPlan(config, options = {}) {
     visibility: config.visibility,
     createdAt,
     remoteUrl: config.owner && config.repo ? expectedRemoteUrl(config) : null,
-    safeConfig,
+    tokenMasked: true,
+    tokenConfigured: Boolean(config.token),
+    repoExistsBefore: options.repoExistsBefore ?? null,
+    repoCreated: Boolean(options.repoCreated),
+    repoExistsAfter: options.repoExistsAfter ?? null,
+    remoteConfigured: Boolean(options.remoteConfigured),
+    pushAttempted: Boolean(options.pushAttempted),
+    pushSucceeded: Boolean(options.pushSucceeded),
     plannedActions: options.plannedActions || [],
     executedActions: options.executedActions || [],
     skippedActions: options.skippedActions || [],
     warnings: options.warnings || [],
+    errors: options.errors || [],
     nextSteps: [
       'Confirm GitHub repository Settings > Pages > Source is set to GitHub Actions.',
-      'Push to main with --execute only when ready.',
+      'If Git Credential Manager opens a browser, authenticate once and retry the execute command.',
       'Open the Actions tab and inspect the Deploy GitHub Pages workflow.',
       'Copy the final page_url from the workflow output or Settings > Pages.'
     ]
@@ -316,82 +404,123 @@ async function runAutonomousPublish(options = {}) {
   const config = loadPublisherConfig();
   const validation = validatePublisherConfig(config);
   const plannedActions = [
-    'Validate local project configuration.',
-    'Validate GitHub publisher configuration.',
-    'Check whether target repository exists.',
-    'Create repository if it does not exist.',
-    'Configure git remote origin.',
-    `Ensure branch ${config.defaultBranch || 'main'}.`,
-    `Push ${config.defaultBranch || 'main'} to origin.`,
-    'Use GitHub Pages workflow from .github/workflows/deploy-pages.yml.'
+    'A. Validate local project configuration.',
+    'B. Validate GitHub publisher configuration.',
+    'C. Validate token with GitHub API.',
+    'D. GET repository from GitHub.',
+    'E. If missing, create repository via GitHub API.',
+    'F. GET repository again after creation.',
+    'G. Abort if repository still does not exist.',
+    `H. Ensure branch ${config.defaultBranch || 'main'}.`,
+    'I. Configure git remote origin without token.',
+    `J. Push ${config.defaultBranch || 'main'} with temporary extraheader auth.`,
+    'K. Save publish plan.'
   ];
   const executedActions = [];
   const skippedActions = [];
   const warnings = [...validation.warnings];
+  const errors = [];
+  const state = {
+    repoExistsBefore: null,
+    repoCreated: false,
+    repoExistsAfter: null,
+    remoteConfigured: false,
+    pushAttempted: false,
+    pushSucceeded: false
+  };
+
+  function finish(ok) {
+    return {
+      ok,
+      config,
+      validation,
+      dryRun,
+      execute,
+      plan: createPublishPlan(config, {
+        execute,
+        plannedActions,
+        executedActions,
+        skippedActions,
+        warnings,
+        errors,
+        ...state
+      })
+    };
+  }
 
   try {
     runProjectValidation();
     executedActions.push('Local project validation passed.');
   } catch (error) {
+    errors.push(error.message);
     skippedActions.push('GitHub actions skipped because local validation failed.');
-    const plan = createPublishPlan(config, { execute, plannedActions, executedActions, skippedActions, warnings: warnings.concat(error.message) });
-    return {
-      ok: false,
-      config,
-      validation,
-      plan
-    };
+    return finish(false);
   }
 
   if (!validation.ok) {
+    errors.push(...validation.errors);
     skippedActions.push('Execution skipped because publisher configuration is invalid.');
-    const plan = createPublishPlan(config, { execute, plannedActions, executedActions, skippedActions, warnings });
-    return {
-      ok: false,
-      config,
-      validation,
-      plan
-    };
+    return finish(false);
   }
 
   if (dryRun) {
-    skippedActions.push('Repository lookup/create skipped in dry-run.');
-    skippedActions.push('Remote origin changes skipped in dry-run.');
-    skippedActions.push('Branch changes skipped in dry-run.');
-    skippedActions.push('Git push skipped in dry-run.');
-  } else if (!config.token) {
-    const error = 'GITHUB_TOKEN is required for --execute.';
-    skippedActions.push(error);
-    const plan = createPublishPlan(config, { execute, plannedActions, executedActions, skippedActions, warnings: warnings.concat(error) });
-    return {
-      ok: false,
-      config,
-      validation,
-      plan
-    };
-  } else {
-    const repositoryResult = await ensureRepository(config, { execute, dryRun });
-    executedActions.push(repositoryResult.created ? 'Repository created.' : 'Repository exists.');
+    skippedActions.push('Dry-run: token validation skipped.');
+    skippedActions.push('Dry-run: repository GET/create/GET sequence skipped.');
+    skippedActions.push('Dry-run: remote origin changes skipped.');
+    skippedActions.push('Dry-run: branch changes skipped.');
+    skippedActions.push('Dry-run: git push skipped.');
+    return finish(true);
+  }
 
-    const remoteResult = setGitRemote(config, { execute, dryRun });
-    executedActions.push(remoteResult.changed ? 'Remote origin configured.' : 'Remote origin already compatible.');
+  if (!config.token) {
+    errors.push('GITHUB_TOKEN is required for --execute.');
+    skippedActions.push('Execution skipped because token is missing.');
+    return finish(false);
+  }
+
+  try {
+    await validateToken(config);
+    executedActions.push('GitHub token validated.');
+
+    const repositoryResult = await ensureRepository(config, { execute, dryRun });
+    state.repoExistsBefore = repositoryResult.repoExistsBefore;
+    state.repoCreated = repositoryResult.repoCreated;
+    state.repoExistsAfter = repositoryResult.repoExistsAfter;
+    executedActions.push(repositoryResult.repoCreated ? 'Repository created and verified.' : 'Repository exists and was verified.');
+
+    if (!state.repoExistsAfter) {
+      errors.push('Repository not found after verification; push aborted.');
+      skippedActions.push('Remote and push skipped because repository does not exist.');
+      return finish(false);
+    }
 
     const branchResult = ensureMainBranch({ execute, dryRun, branch: config.defaultBranch });
     executedActions.push(branchResult.changed ? `Branch renamed to ${config.defaultBranch}.` : `Branch ${config.defaultBranch} ready.`);
 
-    const pushResult = pushMainBranch({ execute, dryRun, branch: config.defaultBranch });
-    executedActions.push(pushResult.pushed ? `Pushed ${config.defaultBranch} to origin.` : 'Push skipped.');
-  }
+    const remoteResult = setGitRemote(config, { execute, dryRun, repoExistsAfter: state.repoExistsAfter });
+    state.remoteConfigured = remoteResult.remoteConfigured;
+    if (remoteResult.warning) warnings.push(remoteResult.warning);
+    executedActions.push(remoteResult.changed ? 'Remote origin configured.' : 'Remote origin already compatible.');
 
-  const plan = createPublishPlan(config, { execute, plannedActions, executedActions, skippedActions, warnings });
-  return {
-    ok: true,
-    config,
-    validation,
-    dryRun,
-    execute,
-    plan
-  };
+    state.pushAttempted = true;
+    const pushResult = pushMainBranch({
+      execute,
+      dryRun,
+      branch: config.defaultBranch,
+      repoExistsAfter: state.repoExistsAfter,
+      token: config.token
+    });
+    state.pushAttempted = pushResult.pushAttempted;
+    state.pushSucceeded = pushResult.pushSucceeded;
+    executedActions.push(pushResult.message);
+    return finish(true);
+  } catch (error) {
+    errors.push(sanitizeMessage(error.message, config.token));
+    if (state.pushAttempted && !state.pushSucceeded) {
+      warnings.push('Push was attempted but did not succeed.');
+    }
+    return finish(false);
+  }
 }
 
 module.exports = {
@@ -399,6 +528,7 @@ module.exports = {
   maskSecret,
   validatePublisherConfig,
   githubRequest,
+  validateToken,
   getRepository,
   createRepository,
   ensureRepository,

@@ -1,4 +1,4 @@
-# FlowSite Factory Agents V1.5
+# FlowSite Factory Agents V1.7
 
 Modulo standalone para gerar sites de fluxo operacional a partir de um FlowSpec JSON declarativo.
 
@@ -14,7 +14,7 @@ Transformar um FlowSpec em uma pagina HTML pronta para apresentacao, contendo:
 - regras, SLAs e riscos;
 - insights pos-build.
 
-A V1.1 inclui Factory Console e Knowledge Base. A V1.2 define o Standard UX Envios Layout Template como modelo oficial do site gerado. A V1.3 adiciona um Web Portal estatico em `public/`. A V1.4 prepara o deploy real via GitHub Actions e GitHub Pages. A V1.5 adiciona o Autonomous GitHub Publisher Agent, sempre em dry-run por padrao.
+A V1.1 inclui Factory Console e Knowledge Base. A V1.2 define o Standard UX Envios Layout Template como modelo oficial do site gerado. A V1.3 adiciona um Web Portal estatico em `public/`. A V1.4 prepara o deploy real via GitHub Actions e GitHub Pages. A V1.5 adiciona o Autonomous GitHub Publisher Agent. A V1.6 adiciona o GitHub Setup Wizard. A V1.7 endurece o publisher para nunca tentar push antes de confirmar que o repositorio existe.
 
 ## Como Rodar
 
@@ -27,6 +27,7 @@ npm run kb:init
 npm run kb:list
 npm run publish:dry-run
 npm run publish:auto:dry-run
+npm run setup:github
 ```
 
 Para gerar a demo local:
@@ -97,6 +98,14 @@ O link final aparece na aba Actions, no output `page_url`, ou em `Settings > Pag
 
 O agente `registry/agents/githubPublisherAgent.js` automatiza o preparo de publicacao no GitHub: valida configuracao, verifica/cria repositorio, configura `origin`, garante branch `main` e faz push. Por seguranca, dry-run e o padrao; a execucao real exige `--execute`.
 
+O modo mais simples agora e:
+
+```bash
+npm.cmd run setup:github
+```
+
+O wizard pergunta owner, repo, visibilidade, branch e token, salva tudo apenas no `.env` local ignorado pelo Git e roda `publish:auto:dry-run` ao final. O usuario autoriza o GitHub uma vez criando um token em `https://github.com/settings/tokens/new` com scopes `repo` e `workflow`.
+
 Configure um `.env` local a partir de `.env.example`:
 
 ```text
@@ -107,7 +116,7 @@ GITHUB_VISIBILITY=public
 GITHUB_DEFAULT_BRANCH=main
 ```
 
-Nunca commite `.env`. Tokens nao sao salvos em `runtime-data/` e qualquer exibicao no terminal deve ser mascarada.
+Nunca envie o token no chat. Cole o token apenas no terminal local. Nunca commite `.env`. Tokens nao sao salvos em `runtime-data/` e qualquer exibicao no terminal deve ser mascarada.
 
 Comandos:
 
@@ -119,12 +128,16 @@ npm run publish:auto:execute
 
 `publish:auto:execute` pode criar repositorio, alterar remote e fazer push. Use apenas quando a configuracao estiver revisada. O GitHub Pages usa o workflow da V1.4; dependendo da conta/permissoes, ainda pode ser necessario confirmar `Settings > Pages > Source: GitHub Actions`.
 
+Na V1.7, o modo execute segue uma ordem obrigatoria: valida projeto, valida configuracao, valida token, consulta `GET /repos/{owner}/{repo}`, cria com `POST /user/repos` se necessario, consulta novamente e so entao configura o remote e faz push. Se o repositorio continuar ausente, o push e abortado.
+
+O remote sempre usa `https://github.com/{owner}/{repo}.git`, sem token na URL. O push autenticado usa um header temporario do Git (`extraheader`) sem salvar token no remote, em logs ou em `runtime-data/`. Se o Git Credential Manager abrir o navegador, autentique uma vez e rode o comando novamente. Erros 401/403 indicam token invalido ou sem permissao suficiente.
+
 ## Knowledge Base
 
 Depois que o runtime valida um FlowSpec, ele salva uma copia em `memory/flow-site-factory/knowledge-base/flows/` e atualiza `memory/flow-site-factory/knowledge-base/index.json`. Fluxos antigos podem ser listados com `npm run kb:list` e usados como referencia para novos fluxos.
 
 A similaridade e deterministica, baseada em tags, sistemas, atores, palavras do titulo e etapas parecidas. Nao ha chamada a IA externa.
 
-## Limitacoes da V1.5
+## Limitacoes da V1.7
 
-A Console e standalone e nao grava diretamente no repositorio. O portal e estatico. A publicacao real depende de `.env` local valido, `--execute`, push autorizado, configuracao de GitHub Pages e execucao do workflow no GitHub.
+A Console e standalone e nao grava diretamente no repositorio. O portal e estatico. A publicacao real depende de `setup:github`, `.env` local valido, `--execute`, push autorizado, configuracao de GitHub Pages e execucao do workflow no GitHub.

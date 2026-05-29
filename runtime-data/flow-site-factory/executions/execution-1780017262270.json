@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-05-29T01:14:22.246Z",
+  "finishedAt": "2026-05-29T01:14:22.270Z",
+  "status": "success",
+  "mode": "demo",
+  "flowSpecPath": "C:\\Users\\rafae\\OneDrive\\Área de Trabalho\\Rafael_IA\\flow-site-factory-agents-v1\\projects\\flow-site-factory\\demos\\logistics-demo\\flowspec.json",
+  "sitePath": "C:\\Users\\rafae\\OneDrive\\Área de Trabalho\\Rafael_IA\\flow-site-factory-agents-v1\\projects\\flow-site-factory\\demos\\logistics-demo\\index.html",
+  "validationReportPath": "C:\\Users\\rafae\\OneDrive\\Área de Trabalho\\Rafael_IA\\flow-site-factory-agents-v1\\runtime-data\\flow-site-factory\\validation-reports\\validation-1780017262250.json",
+  "memoryPath": "C:\\Users\\rafae\\OneDrive\\Área de Trabalho\\Rafael_IA\\flow-site-factory-agents-v1\\memory\\flow-site-factory\\improvement-history.json",
+  "knowledgeBaseFlowPath": "C:\\Users\\rafae\\OneDrive\\Área de Trabalho\\Rafael_IA\\flow-site-factory-agents-v1\\memory\\flow-site-factory\\knowledge-base\\flows\\logistics-control-tower-1780017262254.json",
+  "knowledgeBaseIndexPath": "C:\\Users\\rafae\\OneDrive\\Área de Trabalho\\Rafael_IA\\flow-site-factory-agents-v1\\memory\\flow-site-factory\\knowledge-base\\index.json",
+  "publishPlanPath": "C:\\Users\\rafae\\OneDrive\\Área de Trabalho\\Rafael_IA\\flow-site-factory-agents-v1\\runtime-data\\flow-site-factory\\published-sites\\publish-plan-1780017262265.json",
+  "site": {
+    "outputPath": "C:\\Users\\rafae\\OneDrive\\Área de Trabalho\\Rafael_IA\\flow-site-factory-agents-v1\\projects\\flow-site-factory\\demos\\logistics-demo\\index.html",
+    "bytes": 48104,
+    "generatedAt": "2026-05-29T01:14:22.265Z"
+  }
+}

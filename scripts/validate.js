@@ -12,6 +12,7 @@ const readmePath = path.join(rootDir, 'README.md');
 const knowledgeBaseAgentPath = path.join(rootDir, 'registry', 'agents', 'knowledgeBaseAgent.js');
 const githubPublisherAgentPath = path.join(rootDir, 'registry', 'agents', 'githubPublisherAgent.js');
 const publishAutoPath = path.join(rootDir, 'scripts', 'publishAuto.js');
+const setupGitHubPath = path.join(rootDir, 'scripts', 'setupGitHub.js');
 const envExamplePath = path.join(rootDir, '.env.example');
 const gitignorePath = path.join(rootDir, '.gitignore');
 const knowledgeBaseDir = path.join(rootDir, 'memory', 'flow-site-factory', 'knowledge-base');
@@ -55,6 +56,7 @@ assert(fs.existsSync(consoleReadmePath), 'Factory Console README.md must exist.'
 assert(fs.existsSync(knowledgeBaseAgentPath), 'knowledgeBaseAgent.js must exist.');
 assert(fs.existsSync(githubPublisherAgentPath), 'githubPublisherAgent.js must exist.');
 assert(fs.existsSync(publishAutoPath), 'scripts/publishAuto.js must exist.');
+assert(fs.existsSync(setupGitHubPath), 'scripts/setupGitHub.js must exist.');
 assert(fs.existsSync(envExamplePath), '.env.example must exist.');
 assert(fs.existsSync(gitignorePath), '.gitignore must exist.');
 assert(fs.existsSync(knowledgeBaseIndexPath), 'knowledge-base/index.json must exist.');
@@ -78,9 +80,10 @@ const generatedHtml = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, 'utf
 const publicIndexHtml = fs.existsSync(publicIndexPath) ? fs.readFileSync(publicIndexPath, 'utf8') : '';
 const deployPagesWorkflow = fs.existsSync(deployPagesWorkflowPath) ? fs.readFileSync(deployPagesWorkflowPath, 'utf8') : '';
 const gitignore = fs.existsSync(gitignorePath) ? fs.readFileSync(gitignorePath, 'utf8') : '';
+const githubPublisherAgent = fs.existsSync(githubPublisherAgentPath) ? fs.readFileSync(githubPublisherAgentPath, 'utf8') : '';
 
 if (packageJson) {
-  for (const scriptName of ['publish:auto', 'publish:auto:dry-run', 'publish:auto:execute']) {
+  for (const scriptName of ['publish:auto', 'publish:auto:dry-run', 'publish:auto:execute', 'setup:github']) {
     assert(packageJson.scripts && packageJson.scripts[scriptName], `package.json must contain ${scriptName} script.`);
   }
 }
@@ -136,6 +139,12 @@ if (publicIndexHtml) {
 if (deployPagesWorkflow) {
   for (const text of ['upload-pages-artifact', 'deploy-pages', 'build:portal', 'public']) {
     assert(deployPagesWorkflow.includes(text), `deploy-pages.yml must contain "${text}".`);
+  }
+}
+
+if (githubPublisherAgent) {
+  for (const text of ['createRepository', 'getRepository', 'repoExistsAfter', 'tokenMasked', 'extraheader', 'Repository not found']) {
+    assert(githubPublisherAgent.includes(text), `githubPublisherAgent.js must contain "${text}".`);
   }
 }
 

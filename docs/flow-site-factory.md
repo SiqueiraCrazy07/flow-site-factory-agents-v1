@@ -1,8 +1,8 @@
 # FlowSite Factory
 
-FlowSite Factory Agents V1.5 e um modulo standalone para converter um FlowSpec JSON em uma pagina HTML de apresentacao operacional e em um portal web estatico publicavel.
+FlowSite Factory Agents V1.7 e um modulo standalone para converter um FlowSpec JSON em uma pagina HTML de apresentacao operacional e em um portal web estatico publicavel.
 
-A demo gerada usa o Standard UX Envios Layout Template, com tema claro/escuro e secoes visuais para fluxo, manual, arquitetura tecnica e insights. A V1.3 adicionou o Web Portal em `public/`, reunindo Factory Console, demo gerada e Knowledge Base. A V1.4 adicionou o workflow de GitHub Pages. A V1.5 adiciona o Autonomous GitHub Publisher Agent para preparar repositorio, remote e push com dry-run por padrao.
+A demo gerada usa o Standard UX Envios Layout Template, com tema claro/escuro e secoes visuais para fluxo, manual, arquitetura tecnica e insights. A V1.3 adicionou o Web Portal em `public/`, reunindo Factory Console, demo gerada e Knowledge Base. A V1.4 adicionou o workflow de GitHub Pages. A V1.5 adicionou o Autonomous GitHub Publisher Agent. A V1.6 adicionou o GitHub Setup Wizard. A V1.7 endurece o publisher para confirmar/criar o repositorio antes de qualquer push.
 
 ## FlowSpec
 
@@ -36,6 +36,7 @@ npm run kb:init
 npm run kb:list
 npm run publish:dry-run
 npm run publish:auto:dry-run
+npm run setup:github
 ```
 
 ## Factory Console, Site Gerado e Web Portal
@@ -109,6 +110,30 @@ Crie um `.env` local a partir de `.env.example`. Nunca commite `.env`; o `.gitig
 
 O GitHub Pages continua usando o workflow da V1.4. Dependendo da conta e permissoes, pode ser necessario confirmar `Settings > Pages > Source: GitHub Actions` no GitHub.
 
+### Publisher Hardening V1.7
+
+Em `publish:auto:execute`, o agente agora valida o token via API, verifica o repositorio com `GET /repos/{owner}/{repo}`, cria com `POST /user/repos` se receber 404, verifica novamente e aborta se `repoExistsAfter` nao for verdadeiro.
+
+O remote origin e configurado somente depois da confirmacao do repositorio e sempre no formato `https://github.com/{owner}/{repo}.git`, sem token. O push usa um header temporario do Git (`extraheader`) e registra apenas "git push executed with masked token header". Se esse metodo falhar, tenta o push normal com credenciais existentes; se o Git Credential Manager pedir browser, autentique uma vez e rode novamente.
+
+Erros 401/403 indicam token invalido ou permissao insuficiente. O token nunca entra no remote, nos logs ou em `runtime-data/`.
+
+## GitHub Setup Wizard
+
+O modo mais simples de configurar a publicacao e:
+
+```bash
+npm.cmd run setup:github
+```
+
+O wizard usa `readline` nativo, le `.env` existente se houver, pergunta `GITHUB_OWNER`, `GITHUB_REPO`, `GITHUB_VISIBILITY` e `GITHUB_DEFAULT_BRANCH`, mostra a URL para criar token em `https://github.com/settings/tokens/new`, orienta scopes `repo` e `workflow`, pede o token no terminal local e salva apenas em `.env`.
+
+O token nunca deve ser enviado no chat. O `.env` local e ignorado pelo Git. Ao final, o wizard roda `npm.cmd run publish:auto:dry-run` e mostra o proximo comando:
+
+```bash
+npm.cmd run publish:auto:execute
+```
+
 ## Knowledge Base
 
 A base fica em `memory/flow-site-factory/knowledge-base/`:
@@ -119,9 +144,9 @@ A base fica em `memory/flow-site-factory/knowledge-base/`:
 - `field-guides.json`: guias de preenchimento por campo;
 - `reusable-patterns.json`: padroes de sistemas, riscos, SLAs e perguntas.
 
-## Limitacoes da V1.5
+## Limitacoes da V1.7
 
 - A Console nao escreve arquivos diretamente no repositorio.
 - Sugestoes sao deterministicas e dependem da base local.
 - O portal e estatico.
-- A publicacao real depende de `.env`, `--execute`, permissoes do token e configuracao do GitHub Pages.
+- A publicacao real depende de `setup:github`, `.env`, `--execute`, permissoes do token e configuracao do GitHub Pages.

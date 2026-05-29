@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updatedAt": "2026-05-27T14:06:10.265Z",
+  "updatedAt": "2026-05-29T01:40:51.501Z",
   "flows": [
     {
       "id": "logistics-control-tower-1779821003757",
@@ -321,6 +321,166 @@
       ],
       "savedAt": "2026-05-27T14:06:10.260Z",
       "path": "memory\\flow-site-factory\\knowledge-base\\flows\\logistics-control-tower-1779890770260.json"
+    },
+    {
+      "id": "logistics-control-tower-1780017262254",
+      "title": "Logistics Control Tower",
+      "subtitle": "Fluxo operacional mockado para pedido, faturamento, coleta e entrega last mile.",
+      "tags": [],
+      "systems": [
+        "oms",
+        "erp",
+        "wms",
+        "tms",
+        "tracking"
+      ],
+      "actors": [
+        "buyer",
+        "seller",
+        "carrier",
+        "ops"
+      ],
+      "nodeLabels": [
+        "Pedido aprovado",
+        "Nota fiscal",
+        "Etiqueta",
+        "Seller prepara",
+        "Coleta",
+        "Hub",
+        "Triagem",
+        "Last mile",
+        "Cliente final"
+      ],
+      "savedAt": "2026-05-29T01:14:22.254Z",
+      "path": "memory\\flow-site-factory\\knowledge-base\\flows\\logistics-control-tower-1780017262254.json"
+    },
+    {
+      "id": "logistics-control-tower-1780018246277",
+      "title": "Logistics Control Tower",
+      "subtitle": "Fluxo operacional mockado para pedido, faturamento, coleta e entrega last mile.",
+      "tags": [],
+      "systems": [
+        "oms",
+        "erp",
+        "wms",
+        "tms",
+        "tracking"
+      ],
+      "actors": [
+        "buyer",
+        "seller",
+        "carrier",
+        "ops"
+      ],
+      "nodeLabels": [
+        "Pedido aprovado",
+        "Nota fiscal",
+        "Etiqueta",
+        "Seller prepara",
+        "Coleta",
+        "Hub",
+        "Triagem",
+        "Last mile",
+        "Cliente final"
+      ],
+      "savedAt": "2026-05-29T01:30:46.277Z",
+      "path": "memory\\flow-site-factory\\knowledge-base\\flows\\logistics-control-tower-1780018246277.json"
+    },
+    {
+      "id": "logistics-control-tower-1780018740746",
+      "title": "Logistics Control Tower",
+      "subtitle": "Fluxo operacional mockado para pedido, faturamento, coleta e entrega last mile.",
+      "tags": [],
+      "systems": [
+        "oms",
+        "erp",
+        "wms",
+        "tms",
+        "tracking"
+      ],
+      "actors": [
+        "buyer",
+        "seller",
+        "carrier",
+        "ops"
+      ],
+      "nodeLabels": [
+        "Pedido aprovado",
+        "Nota fiscal",
+        "Etiqueta",
+        "Seller prepara",
+        "Coleta",
+        "Hub",
+        "Triagem",
+        "Last mile",
+        "Cliente final"
+      ],
+      "savedAt": "2026-05-29T01:39:00.746Z",
+      "path": "memory\\flow-site-factory\\knowledge-base\\flows\\logistics-control-tower-1780018740746.json"
+    },
+    {
+      "id": "logistics-control-tower-1780018792095",
+      "title": "Logistics Control Tower",
+      "subtitle": "Fluxo operacional mockado para pedido, faturamento, coleta e entrega last mile.",
+      "tags": [],
+      "systems": [
+        "oms",
+        "erp",
+        "wms",
+        "tms",
+        "tracking"
+      ],
+      "actors": [
+        "buyer",
+        "seller",
+        "carrier",
+        "ops"
+      ],
+      "nodeLabels": [
+        "Pedido aprovado",
+        "Nota fiscal",
+        "Etiqueta",
+        "Seller prepara",
+        "Coleta",
+        "Hub",
+        "Triagem",
+        "Last mile",
+        "Cliente final"
+      ],
+      "savedAt": "2026-05-29T01:39:52.095Z",
+      "path": "memory\\flow-site-factory\\knowledge-base\\flows\\logistics-control-tower-1780018792095.json"
+    },
+    {
+      "id": "logistics-control-tower-1780018851497",
+      "title": "Logistics Control Tower",
+      "subtitle": "Fluxo operacional mockado para pedido, faturamento, coleta e entrega last mile.",
+      "tags": [],
+      "systems": [
+        "oms",
+        "erp",
+        "wms",
+        "tms",
+        "tracking"
+      ],
+      "actors": [
+        "buyer",
+        "seller",
+        "carrier",
+        "ops"
+      ],
+      "nodeLabels": [
+        "Pedido aprovado",
+        "Nota fiscal",
+        "Etiqueta",
+        "Seller prepara",
+        "Coleta",
+        "Hub",
+        "Triagem",
+        "Last mile",
+        "Cliente final"
+      ],
+      "savedAt": "2026-05-29T01:40:51.497Z",
+      "path": "memory\\flow-site-factory\\knowledge-base\\flows\\logistics-control-tower-1780018851497.json"
     }
   ]
 }

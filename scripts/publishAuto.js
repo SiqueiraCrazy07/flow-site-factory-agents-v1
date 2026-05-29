@@ -1,5 +1,5 @@
 const path = require('path');
-const { runAutonomousPublish, maskSecret, paths } = require('../registry/agents/githubPublisherAgent');
+const { runAutonomousPublish, paths } = require('../registry/agents/githubPublisherAgent');
 
 function parseArgs(argv) {
   const execute = argv.includes('--execute');
@@ -21,7 +21,7 @@ async function main() {
   console.log(`Target repo: ${config.owner || '(missing owner)'}/${config.repo || '(missing repo)'}`);
   console.log(`Visibility: ${config.visibility || '(missing visibility)'}`);
   console.log(`Expected remote: ${plan.remoteUrl || '(unavailable)'}`);
-  console.log(`Token: ${maskSecret(config.token) || '(not configured)'}`);
+  console.log(`Token configured: ${config.token ? 'yes' : 'no'}`);
 
   if (result.validation.errors.length > 0) {
     console.log('Configuration errors:');
@@ -34,6 +34,13 @@ async function main() {
     console.log('Warnings:');
     for (const warning of plan.warnings) {
       console.log(`- ${warning}`);
+    }
+  }
+
+  if (plan.errors && plan.errors.length > 0) {
+    console.log('Errors:');
+    for (const error of plan.errors) {
+      console.log(`- ${error}`);
     }
   }
 
@@ -55,6 +62,14 @@ async function main() {
       console.log(`- ${action}`);
     }
   }
+
+  console.log('Execution state:');
+  console.log(`- repoExistsBefore: ${plan.repoExistsBefore}`);
+  console.log(`- repoCreated: ${plan.repoCreated}`);
+  console.log(`- repoExistsAfter: ${plan.repoExistsAfter}`);
+  console.log(`- remoteConfigured: ${plan.remoteConfigured}`);
+  console.log(`- pushAttempted: ${plan.pushAttempted}`);
+  console.log(`- pushSucceeded: ${plan.pushSucceeded}`);
 
   console.log(`Log: ${path.relative(paths.ROOT_DIR, plan.planPath)}`);
   console.log('Next steps for GitHub Pages:');

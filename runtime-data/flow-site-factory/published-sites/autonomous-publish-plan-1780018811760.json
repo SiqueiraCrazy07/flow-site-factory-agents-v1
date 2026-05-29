@@ -1,0 +1,47 @@
+{
+  "mode": "dry-run",
+  "repo": "flow-site-factory-agents-v1",
+  "owner": "rafaelsiqueira",
+  "visibility": "public",
+  "createdAt": "2026-05-29T01:40:11.757Z",
+  "remoteUrl": "https://github.com/rafaelsiqueira/flow-site-factory-agents-v1.git",
+  "tokenMasked": true,
+  "tokenConfigured": true,
+  "repoExistsBefore": null,
+  "repoCreated": false,
+  "repoExistsAfter": null,
+  "remoteConfigured": false,
+  "pushAttempted": false,
+  "pushSucceeded": false,
+  "plannedActions": [
+    "A. Validate local project configuration.",
+    "B. Validate GitHub publisher configuration.",
+    "C. Validate token with GitHub API.",
+    "D. GET repository from GitHub.",
+    "E. If missing, create repository via GitHub API.",
+    "F. GET repository again after creation.",
+    "G. Abort if repository still does not exist.",
+    "H. Ensure branch main.",
+    "I. Configure git remote origin without token.",
+    "J. Push main with temporary extraheader auth.",
+    "K. Save publish plan."
+  ],
+  "executedActions": [
+    "Local project validation passed."
+  ],
+  "skippedActions": [
+    "Dry-run: token validation skipped.",
+    "Dry-run: repository GET/create/GET sequence skipped.",
+    "Dry-run: remote origin changes skipped.",
+    "Dry-run: branch changes skipped.",
+    "Dry-run: git push skipped."
+  ],
+  "warnings": [],
+  "errors": [],
+  "nextSteps": [
+    "Confirm GitHub repository Settings > Pages > Source is set to GitHub Actions.",
+    "If Git Credential Manager opens a browser, authenticate once and retry the execute command.",
+    "Open the Actions tab and inspect the Deploy GitHub Pages workflow.",
+    "Copy the final page_url from the workflow output or Settings > Pages."
+  ]
+}
